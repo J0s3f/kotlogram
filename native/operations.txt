@@ -54,6 +54,7 @@ getDataCentreId
 getDialogs
 getDialogsMeta
 getDialogsTotal
+getForumTopics
 getHistory
 getHistoryTotal
 getMe
@@ -66,10 +67,12 @@ getReplyMarkup
 getReplyToMessage
 getSelfPeer
 getTranscriptionLangs
+getTranscriptionModels
 getUsers
 getWidgetPublicData
 inlineQuery
 inviteToChannel
+inviteUsersToBot
 invokeRaw
 isAuthorized
 iterProfilePhotos
@@ -110,6 +113,7 @@ sendWidget
 setAdminRights
 setBannedRights
 setBotWidgetQueryAnswer
+setChatAiStyle
 signIn
 signInBot
 signOut

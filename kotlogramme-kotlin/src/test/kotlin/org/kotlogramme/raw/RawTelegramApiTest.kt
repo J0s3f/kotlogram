@@ -104,9 +104,51 @@ class RawTelegramApiTest {
     }
 
     @Test
+    fun `the bundled manifest and the facade report layer 234`() {
+        assertEquals(234, RawTelegramApi.LAYER)
+        assertEquals(234, Kotlogram.API_LAYER)
+    }
+
+    @Test
+    fun `layer 234 adds forum topic filters, bot invitations, transcription models and compose styles`() {
+        listOf(
+            "messages.inviteUsersToBot",
+            "messages.getTranscriptionModels",
+            "aicompose.setChatStyle",
+            "payments.buyStarGiftOnchain",
+            "payments.sendStarGiftOnchainOffer",
+        ).forEach { assertNotNull(RawTelegramApi.method(it), "missing Layer-234 method $it") }
+
+        // messages.getForumTopics changed its constructor id and gained two filters.
+        val topics = assertNotNull(RawTelegramApi.method("messages.getForumTopics"))
+        assertTrue("icon_emoji_id:flags.1?long" in topics.parameters)
+        assertTrue("closed:flags.2?Bool" in topics.parameters)
+
+        listOf(
+            "inputAiComposeStyle",
+            "transcriptionModel",
+            "messageActionBotInvite",
+            "messageActionStarGiftOnchainOffer",
+            "walletOnchainGiftActionBuy",
+            "payments.starGiftOnchainOfferTx",
+        ).forEach { assertNotNull(RawTelegramApi.constructor(it), "missing Layer-234 constructor $it") }
+
+        // Constructors whose ids moved with the layer.
+        assertTrue("topics:flags.0?Vector<ForumTopic>" in assertNotNull(RawTelegramApi.constructor("messages.dialogs")).parameters)
+        assertTrue("last_msg_id:flags.1?int" in assertNotNull(RawTelegramApi.constructor("updateChannelTooLong")).parameters)
+        assertTrue("bot_inviter_id:flags.19?long" in assertNotNull(RawTelegramApi.constructor("peerSettings")).parameters)
+        assertTrue("top_icons:flags.1?Vector<long>" in assertNotNull(RawTelegramApi.constructor("messages.forumTopics")).parameters)
+
+        // A request whose only argument is a plain int encodes it right after the constructor id.
+        val request = TlReader(RawTelegramApi.encodeRequest("messages.getTranscriptionModels", mapOf("version" to RawValue.IntValue(5))))
+        request.constructor(assertNotNull(RawTelegramApi.method("messages.getTranscriptionModels")).constructorId)
+        assertEquals(5, request.int())
+        request.requireFullyRead()
+    }
+
+    @Test
     fun `layer 233 from grammers 0_12_0 adds bot widgets, forum sidebar and audio transcription`() {
-        assertEquals(233, RawTelegramApi.LAYER)
-        assertEquals(233, Kotlogram.API_LAYER)
+        // The bundled manifest is a later layer; everything layer 233 introduced is still in it.
 
         // New requests and the changed channels.toggleForum signature.
         listOf(

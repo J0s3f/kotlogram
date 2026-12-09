@@ -13,7 +13,7 @@ import org.kotlogramme.TelegramClient
  */
 object RawTelegramApi {
     const val FORMAT: String = "kotlogram-raw-schema/v1"
-    const val LAYER: Int = 233
+    const val LAYER: Int = 234
 
     fun schema(): RawSchema = schema
 
@@ -61,8 +61,8 @@ object RawTelegramApi {
     ): RawValue = decodeResponse(methodName, invoke(client, RawRequest(encodeRequest(methodName, fields), dataCenterId)))
 
     private val schema: RawSchema by lazy {
-        val resource = requireNotNull(RawTelegramApi::class.java.getResourceAsStream("/raw/telegram-layer-233.json")) {
-            "Bundled Layer-233 raw schema manifest is missing"
+        val resource = requireNotNull(RawTelegramApi::class.java.getResourceAsStream("/raw/telegram-layer-234.json")) {
+            "Bundled Layer-234 raw schema manifest is missing"
         }
         resource.bufferedReader(Charsets.UTF_8).use { json.decodeFromString(it.readText()) }
     }

@@ -11,7 +11,7 @@ import org.kotlogramme.TelegramClient as GrammersClient
  */
 interface TelegramClient : AutoCloseable, BridgeApi, AuthApi, MessagesApi, ChatsApi, ContactsApi, DialogsApi,
     UpdatesApi, MediaApi, FilesApi, InlineApi, ActionsApi, MarkupApi, AccountApi, StickersApi, FoldersApi, RawApi, UsersApi,
-    WidgetsApi {
+    WidgetsApi, Layer234Api {
     fun isAuthorized(): Boolean = bridge.isAuthorized()
     fun isClosed(): Boolean
 

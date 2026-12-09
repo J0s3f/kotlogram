@@ -10,6 +10,21 @@ recommended channel and Central is the fallback. See [`docs/publishing.md`](docs
 
 ## Unreleased
 
+## 0.9.18 - 2026-12-09
+
+### Added
+
+- **Layer 234 facade** (design in `docs/layer-234-facade.md`): `messagesGetForumTopics` (paged, with the
+  new `closed` and `iconEmojiId` filters and the suggested `topIcons`), `messagesInviteUsersToBot`,
+  `messagesGetTranscriptionModels` and `aicomposeSetChatStyle`. Four new native operations. The on-chain
+  star gift requests stay behind `invokeRaw`.
+
+### Changed
+
+- Update grammers to revision `11e13a989a754f9cf01a798480a2e20ce9e5b1fd`. Telegram TL layer is now 234;
+  the bundled raw schema was regenerated as `telegram-layer-234.json` and `Kotlogram.API_LAYER` reports
+  234. Connections to Telegram now set `TCP_NODELAY`.
+
 ## 0.9.17 - 2026-11-21
 
 ### Added

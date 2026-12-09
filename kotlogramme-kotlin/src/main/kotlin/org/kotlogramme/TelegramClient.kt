@@ -32,6 +32,8 @@ import org.kotlogramme.bridge.UpdatesBridge
 import org.kotlogramme.bridge.UpdatesOperations
 import org.kotlogramme.bridge.UsersBridge
 import org.kotlogramme.bridge.UsersOperations
+import org.kotlogramme.bridge.Layer234Bridge
+import org.kotlogramme.bridge.Layer234Operations
 import org.kotlogramme.bridge.WidgetsBridge
 import org.kotlogramme.bridge.WidgetsOperations
 import org.kotlogramme.protocol.Message
@@ -70,7 +72,8 @@ class TelegramClient private constructor(
     StickersBridge by StickersOperations(transport),
     RawBridge by RawOperations(transport),
     UsersBridge by UsersOperations(transport),
-    WidgetsBridge by WidgetsOperations(transport) {
+    WidgetsBridge by WidgetsOperations(transport),
+    Layer234Bridge by Layer234Operations(transport) {
 
     /** Returns whether this session is already authorized with Telegram. */
     @Operation("isAuthorized")

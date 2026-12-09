@@ -13,6 +13,7 @@ pub(crate) mod contacts;
 pub(crate) mod dialogs;
 pub(crate) mod files;
 pub(crate) mod folders;
+pub(crate) mod layer234;
 pub(crate) mod inline;
 pub(crate) mod markup;
 pub(crate) mod media;
@@ -25,6 +26,8 @@ pub(crate) mod widgets;
 
 #[cfg(test)]
 mod layer233_tests;
+#[cfg(test)]
+mod layer234_tests;
 #[cfg(test)]
 mod tests;
 
@@ -54,6 +57,7 @@ const ROUTES: &[fn(&str) -> Option<Handler>] = &[
     raw::route,
     users::route,
     widgets::route,
+    layer234::route,
 ];
 
 #[cfg_attr(not(test), allow(dead_code))]
@@ -77,6 +81,7 @@ const INVENTORY: &[&[&str]] = &[
     raw::OPERATIONS,
     users::OPERATIONS,
     widgets::OPERATIONS,
+    layer234::OPERATIONS,
 ];
 
 /// Runs one operation by name.
