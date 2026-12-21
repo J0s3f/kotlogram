@@ -40,6 +40,12 @@ data class Update(
     val widgetData: WidgetDataUpdate? = null,
     /** Set for `audioTranscribed`. */
     val transcription: TranscriptionUpdate? = null,
+    /** Set for `botProfileWidgetQuery`. */
+    val profileWidgetQuery: ProfileWidgetQueryUpdate? = null,
+    /** Set for `botProfileWidgetData`. */
+    val profileWidgetData: ProfileWidgetDataUpdate? = null,
+    /** Set for `feedRead`. */
+    val feedRead: FeedReadUpdate? = null,
     /** The update as Telegram sent it, for the variants that carry no typed payload. */
     val rawUpdate: RawUpdate? = null,
 )

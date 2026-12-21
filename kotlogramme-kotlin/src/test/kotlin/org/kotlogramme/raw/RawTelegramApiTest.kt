@@ -104,9 +104,58 @@ class RawTelegramApiTest {
     }
 
     @Test
-    fun `the bundled manifest and the facade report layer 234`() {
-        assertEquals(234, RawTelegramApi.LAYER)
-        assertEquals(234, Kotlogram.API_LAYER)
+    fun `the bundled manifest and the facade report layer 237`() {
+        assertEquals(237, RawTelegramApi.LAYER)
+        assertEquals(237, Kotlogram.API_LAYER)
+    }
+
+    @Test
+    fun `layer 237 adds feeds, spam corrections, channel news, bot settings and profile widgets`() {
+        listOf(
+            "feed.getFeed",
+            "feed.readFeed",
+            "feed.getForYou",
+            "feed.likePost",
+            "feed.dislikePost",
+            "feed.getSettings",
+            "feed.setForYouSettings",
+            "feed.getInterestCategories",
+            "feed.getHiddenChannels",
+            "feed.setChannelHidden",
+            "messages.reportNotSpam",
+            "channels.editChannelNews",
+            "bots.setBotSettings",
+            "bots.editProfileWidgetData",
+            "bots.editProfileWidgetChatData",
+            "bots.getProfileWidgetPublicData",
+            "bots.getProfileWidgetQueryAnswer",
+        ).forEach { assertNotNull(RawTelegramApi.method(it), "missing Layer-237 method $it") }
+        listOf(
+            "feedPosition",
+            "feedSettings",
+            "feed.feedMessages",
+            "feed.forYouFeed",
+            "feed.hiddenChannels",
+            "updateReadFeed",
+            "updateBotProfileWidgetQuery",
+            "updateBotProfileWidgetData",
+        ).forEach { assertNotNull(RawTelegramApi.constructor(it), "missing Layer-237 constructor $it") }
+
+        // Signatures that changed with the layer.
+        assertTrue("for_news:flags.0?true" in assertNotNull(RawTelegramApi.method("channels.joinChannel")).parameters)
+        assertTrue("spam:flags.7?true" in assertNotNull(RawTelegramApi.constructor("dialog")).parameters)
+
+        // The optional flag of channels.joinChannel leaves a zero flags word when it is absent.
+        val request = TlReader(
+            RawTelegramApi.encodeRequest(
+                "channels.joinChannel",
+                mapOf("channel" to RawValue.Object("inputChannelEmpty", emptyMap())),
+            ),
+        )
+        request.constructor(assertNotNull(RawTelegramApi.method("channels.joinChannel")).constructorId)
+        assertEquals(0, request.int())
+        request.constructor(assertNotNull(RawTelegramApi.constructor("inputChannelEmpty")).constructorId)
+        request.requireFullyRead()
     }
 
     @Test

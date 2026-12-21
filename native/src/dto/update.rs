@@ -63,6 +63,11 @@ pub(crate) struct UpdateDto {
     pub(crate) widget_data: Option<WidgetDataDto>,
     pub(crate) transcription: Option<TranscriptionUpdateDto>,
 
+    // Layer-237 updates, typed the same way.
+    pub(crate) profile_widget_query: Option<ProfileWidgetQueryDto>,
+    pub(crate) profile_widget_data: Option<ProfileWidgetDataDto>,
+    pub(crate) feed_read: Option<FeedReadDto>,
+
     /// The TL update itself, for the variants that carry no typed payload.
     pub(crate) raw_update: Option<RawUpdateDto>,
 }
@@ -85,6 +90,9 @@ impl UpdateDto {
             widget_query: None,
             widget_data: None,
             transcription: None,
+            profile_widget_query: None,
+            profile_widget_data: None,
+            feed_read: None,
             raw_update: None,
         }
     }
@@ -230,7 +238,7 @@ pub(crate) fn update_dto(native: &NativeClient, update: &Update) -> Result<Updat
         // `#[non_exhaustive]`, so a variant grammers adds after this bridge was written lands
         // here too, reporting `unknown` and carrying the same bytes rather than turning into an
         // update with nothing in it.
-        _ => match typed_layer233_update(update.raw()) {
+        _ => match typed_raw_update(update.raw()) {
             Some(mut typed) => {
                 typed.state = dto.state.take();
                 dto = typed;
@@ -296,11 +304,61 @@ pub(crate) struct TranscriptionUpdateDto {
     pub(crate) pending: bool,
 }
 
-/// Types the layer-233 updates grammers 0.12.0 delivers as raw, or returns `None` for any other.
+/// A query from the widget on a bot's profile (`updateBotProfileWidgetQuery`). [Self::query_type] is
+/// as in [WidgetQueryDto].
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct ProfileWidgetQueryDto {
+    pub(crate) query_id: i64,
+    pub(crate) user_id: i64,
+    pub(crate) query_type: &'static str,
+    pub(crate) data_base64: String,
+}
+
+/// New per-chat data on a bot's profile widget (`updateBotProfileWidgetData`).
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct ProfileWidgetDataDto {
+    pub(crate) bot_id: i64,
+    pub(crate) chat_data: String,
+}
+
+/// A place in the feed. [Self::date] is epoch milliseconds, [Self::peer_id] a bare id.
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct FeedPositionDto {
+    pub(crate) date: i64,
+    pub(crate) peer_id: i64,
+    pub(crate) peer_kind: &'static str,
+    pub(crate) message_id: i32,
+}
+
+pub(crate) fn feed_position_dto(position: &tl::enums::FeedPosition) -> FeedPositionDto {
+    let tl::enums::FeedPosition::Position(position) = position;
+    let (peer_id, peer_kind) = peer_parts(&position.peer);
+    FeedPositionDto {
+        date: i64::from(position.date) * 1_000,
+        peer_id,
+        peer_kind,
+        message_id: position.id,
+    }
+}
+
+/// The feed was read up to a position, possibly on another device (`updateReadFeed`).
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct FeedReadDto {
+    pub(crate) filter_id: i32,
+    pub(crate) max_position: FeedPositionDto,
+    pub(crate) unread_count: Option<i32>,
+    pub(crate) unread_muted_count: Option<i32>,
+}
+
+/// Types the updates of layers 233 and 237 grammers delivers as raw, or returns `None` for any other.
 ///
 /// The result has no state (the caller attaches it) and keeps [`UpdateDto::raw_update`], so nothing
 /// the typed projection leaves out is lost.
-pub(crate) fn typed_layer233_update(update: &tl::enums::Update) -> Option<UpdateDto> {
+pub(crate) fn typed_raw_update(update: &tl::enums::Update) -> Option<UpdateDto> {
     let mut dto = match update {
         tl::enums::Update::EditForumTopic(edit) => {
             let (peer_id, peer_kind) = peer_parts(&edit.peer);
@@ -373,6 +431,34 @@ pub(crate) fn typed_layer233_update(update: &tl::enums::Update) -> Option<Update
             });
             dto
         }
+        tl::enums::Update::BotProfileWidgetQuery(query) => {
+            let mut dto = UpdateDto::empty("botProfileWidgetQuery");
+            dto.profile_widget_query = Some(ProfileWidgetQueryDto {
+                query_id: query.query_id,
+                user_id: query.user_id,
+                query_type: widget_query_type_name(&query.query_type),
+                data_base64: base64(&query.data),
+            });
+            dto
+        }
+        tl::enums::Update::BotProfileWidgetData(data) => {
+            let mut dto = UpdateDto::empty("botProfileWidgetData");
+            dto.profile_widget_data = Some(ProfileWidgetDataDto {
+                bot_id: data.bot_id,
+                chat_data: data.chat_data.clone(),
+            });
+            dto
+        }
+        tl::enums::Update::ReadFeed(read) => {
+            let mut dto = UpdateDto::empty("feedRead");
+            dto.feed_read = Some(FeedReadDto {
+                filter_id: read.filter_id,
+                max_position: feed_position_dto(&read.max_position),
+                unread_count: read.unread_count,
+                unread_muted_count: read.unread_muted_count,
+            });
+            dto
+        }
         _ => return None,
     };
     dto.raw_update = Some(raw_update_dto(update));
@@ -380,7 +466,7 @@ pub(crate) fn typed_layer233_update(update: &tl::enums::Update) -> Option<Update
 }
 
 /// The id and kind of a TL peer.
-fn peer_parts(peer: &tl::enums::Peer) -> (i64, &'static str) {
+pub(crate) fn peer_parts(peer: &tl::enums::Peer) -> (i64, &'static str) {
     match peer {
         tl::enums::Peer::User(user) => (user.user_id, "user"),
         tl::enums::Peer::Chat(chat) => (chat.chat_id, "chat"),
@@ -671,6 +757,9 @@ mod tests {
             widget_query: None,
             widget_data: None,
             transcription: None,
+            profile_widget_query: None,
+            profile_widget_data: None,
+            feed_read: None,
             raw_update: Some(RawUpdateDto {
                 name: "updateUserTyping",
                 data: "SQkAGg==".to_owned(),
@@ -715,12 +804,15 @@ mod tests {
         "callbackQuery",
         "deletedChannelId",
         "deletedMessageIds",
+        "feedRead",
         "forumTopicEdit",
         "guestChatQuery",
         "inlineQuery",
         "inlineSend",
         "kind",
         "message",
+        "profileWidgetData",
+        "profileWidgetQuery",
         "rawUpdate",
         "state",
         "transcription",
@@ -779,6 +871,9 @@ mod tests {
                 "widgetQuery": null,
                 "widgetData": null,
                 "transcription": null,
+                "profileWidgetQuery": null,
+                "profileWidgetData": null,
+                "feedRead": null,
                 "rawUpdate": {"name": "updateUserTyping", "data": "SQkAGg=="},
             }),
         );

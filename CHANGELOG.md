@@ -10,6 +10,30 @@ recommended channel and Central is the fallback. See [`docs/publishing.md`](docs
 
 ## Unreleased
 
+## 0.9.19 - 2026-12-22
+
+### Added
+
+- **Layer 237 facade** (design in `docs/layer-237-facade.md`), nineteen new native operations:
+  - Feeds: `feedGetFeed`, `feedReadFeed`, `feedGetForYou`, `feedLikePost`, `feedDislikePost`, the feed
+    settings, interest categories and hidden channels.
+  - `messagesReportNotSpam` and `channelsEditChannelNews`.
+  - `botsSetBotSettings`, which changes inline mode, group access, business mode and other bot settings.
+  - Widgets on a bot's profile: `botsEditProfileWidgetData`, `botsEditProfileWidgetChatData`,
+    `botsGetProfileWidgetPublicData` and `botsGetProfileWidgetQueryAnswer`.
+- `TypedUpdate` types three more updates: `profileWidgetQuery`, `profileWidgetData` and `feedRead`.
+- `Dialog.spam`, filled by `messagesGetDialogsMeta`.
+
+### Changed
+
+- Update grammers to revision `b2840bdc1db78047a874ea9dab8996b566097bc4`. Telegram TL layer is now 237;
+  the bundled raw schema was regenerated as `telegram-layer-237.json` and `Kotlogram.API_LAYER` reports 237.
+
+### Fixed
+
+- Sending an album that contains only one media could fail; it is now sent as a single message (from
+  grammers).
+
 ## 0.9.18 - 2026-12-09
 
 ### Added

@@ -34,6 +34,8 @@ import org.kotlogramme.bridge.UsersBridge
 import org.kotlogramme.bridge.UsersOperations
 import org.kotlogramme.bridge.Layer234Bridge
 import org.kotlogramme.bridge.Layer234Operations
+import org.kotlogramme.bridge.Layer237Bridge
+import org.kotlogramme.bridge.Layer237Operations
 import org.kotlogramme.bridge.WidgetsBridge
 import org.kotlogramme.bridge.WidgetsOperations
 import org.kotlogramme.protocol.Message
@@ -73,7 +75,8 @@ class TelegramClient private constructor(
     RawBridge by RawOperations(transport),
     UsersBridge by UsersOperations(transport),
     WidgetsBridge by WidgetsOperations(transport),
-    Layer234Bridge by Layer234Operations(transport) {
+    Layer234Bridge by Layer234Operations(transport),
+    Layer237Bridge by Layer237Operations(transport) {
 
     /** Returns whether this session is already authorized with Telegram. */
     @Operation("isAuthorized")
@@ -95,7 +98,7 @@ class TelegramClient private constructor(
     }
 
     /**
-     * Sends one Layer-229 TL-encoded request body and returns the raw TL response body.
+     * Sends one Layer-237 TL-encoded request body and returns the raw TL response body.
      *
      * This is experimental. Callers are responsible for generating a request compatible with
      * [com.github.badoualy.telegram.api.Kotlogram.API_LAYER] and decoding the corresponding

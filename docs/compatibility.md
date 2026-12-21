@@ -99,7 +99,7 @@ datacenter data and peer cache as one atomic session database. The old per-field
 cannot safely be retained.
 
 The generated `com.github.badoualy.telegram.tl.*` Layer-66 model is intentionally not shipped.
-Using it against the supported Layer-229 schema would silently serialize stale constructors. Add
+Using it against the supported Layer-237 schema would silently serialize stale constructors. Add
 missing capabilities through a versioned raw API that uses the grammers layer instead.
 
 ## Facade shape
@@ -137,7 +137,7 @@ upgrade must create a new `telegram-tl-<layer>` API version instead of mutating 
 Everything in `native/operations.txt` is reachable from Kotlin. What stays outside the facade:
 
 - TL methods this layer has not added: the story and paid-media surfaces, and most `messages.*`
-  utility calls. `invokeRaw` reaches all of them with a Layer-229 codec.
+  utility calls. `invokeRaw` reaches all of them with a Layer-237 codec.
 - The legacy `UpdateCallback` is delivered on demand by `UpdatesApi.dispatchNextUpdate` or by the
   background loop behind `UpdatesApi.startUpdateLoop`; both pull from the update pump's queue rather
   than being invoked by it.

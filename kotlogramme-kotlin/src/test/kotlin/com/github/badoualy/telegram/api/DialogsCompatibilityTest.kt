@@ -23,6 +23,7 @@ class DialogsCompatibilityTest {
 
         assertEquals(true, dialog.unreadMark)
         assertEquals(true, dialog.viewForumAsMessages)
+        assertEquals(true, dialog.spam)
         assertEquals(30, dialog.readInboxMaxId)
         assertEquals(29, dialog.readOutboxMaxId)
         assertEquals(3, dialog.unreadReactionsCount)
@@ -41,6 +42,7 @@ class DialogsCompatibilityTest {
 
         assertNull(dialog.unreadMark)
         assertNull(dialog.viewForumAsMessages)
+        assertNull(dialog.spam)
         assertNull(dialog.readInboxMaxId)
         assertNull(dialog.readOutboxMaxId)
         assertNull(dialog.unreadReactionsCount)
@@ -94,7 +96,7 @@ class DialogsCompatibilityTest {
                       "autofillNewBroadcasts": null, "autofillPublicGroups": null,
                       "autofillNewCorrespondents": null, "unreadMutedPeersCount": null,
                       "unreadUnmutedPeersCount": null, "unreadMutedMessagesCount": null,
-                      "unreadUnmutedMessagesCount": null}}
+                      "unreadUnmutedMessagesCount": null, "spam": true}}
         """.trimIndent()
 
         val FOLDER_META = """
@@ -107,7 +109,7 @@ class DialogsCompatibilityTest {
                       "folderTitle": "News", "autofillNewBroadcasts": true,
                       "autofillPublicGroups": false, "autofillNewCorrespondents": true,
                       "unreadMutedPeersCount": 4, "unreadUnmutedPeersCount": 5,
-                      "unreadMutedMessagesCount": 6, "unreadUnmutedMessagesCount": 7}}
+                      "unreadMutedMessagesCount": 6, "unreadUnmutedMessagesCount": 7, "spam": null}}
         """.trimIndent()
     }
 }

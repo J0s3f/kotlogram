@@ -253,7 +253,8 @@ class UpdatesProtocolTest {
                 "sender": ${USER.trimIndent()}, "text": "where is", "resultId": "result-1",
                 "messageId": {"dcId": 2, "accessHash": 77, "id": 88}},
              "guestChatQuery": null, "forumTopicEdit": null, "widgetQuery": null,
-             "widgetData": null, "transcription": null, "rawUpdate": ${RAW_UPDATE.trimIndent()}}
+             "widgetData": null, "transcription": null, "profileWidgetQuery": null,
+             "profileWidgetData": null, "feedRead": null, "rawUpdate": ${RAW_UPDATE.trimIndent()}}
         """.trimIndent()
 
         val UPDATE_NEW_MESSAGE = """
@@ -262,7 +263,8 @@ class UpdatesProtocolTest {
                        "messageBox": {"kind": "common", "pts": 7, "channelId": null}},
              "deletedMessageIds": null, "deletedChannelId": null, "callbackQuery": null,
              "inlineQuery": null, "inlineSend": null, "guestChatQuery": null, "forumTopicEdit": null, "widgetQuery": null,
-             "widgetData": null, "transcription": null, "rawUpdate": null}
+             "widgetData": null, "transcription": null, "profileWidgetQuery": null,
+             "profileWidgetData": null, "feedRead": null, "rawUpdate": null}
         """.trimIndent()
 
         val UPDATE_DELETED_GROUP = """
@@ -271,7 +273,8 @@ class UpdatesProtocolTest {
                        "messageBox": {"kind": "common", "pts": 8, "channelId": null}},
              "deletedMessageIds": [31, 32], "deletedChannelId": null, "callbackQuery": null,
              "inlineQuery": null, "inlineSend": null, "guestChatQuery": null, "forumTopicEdit": null, "widgetQuery": null,
-             "widgetData": null, "transcription": null, "rawUpdate": null}
+             "widgetData": null, "transcription": null, "profileWidgetQuery": null,
+             "profileWidgetData": null, "feedRead": null, "rawUpdate": null}
         """.trimIndent()
 
         val UPDATE_DELETED_CHANNEL = """
@@ -280,14 +283,16 @@ class UpdatesProtocolTest {
                        "messageBox": {"kind": "channel", "pts": 3, "channelId": -1000007}},
              "deletedMessageIds": [31], "deletedChannelId": -1000007, "callbackQuery": null,
              "inlineQuery": null, "inlineSend": null, "guestChatQuery": null, "forumTopicEdit": null, "widgetQuery": null,
-             "widgetData": null, "transcription": null, "rawUpdate": null}
+             "widgetData": null, "transcription": null, "profileWidgetQuery": null,
+             "profileWidgetData": null, "feedRead": null, "rawUpdate": null}
         """.trimIndent()
 
         val UPDATE_UNKNOWN = """
             {"kind": "unknown", "message": null, "state": null, "deletedMessageIds": null,
              "deletedChannelId": null, "callbackQuery": null, "inlineQuery": null,
              "inlineSend": null, "guestChatQuery": null, "forumTopicEdit": null, "widgetQuery": null,
-             "widgetData": null, "transcription": null, "rawUpdate": ${RAW_UPDATE.trimIndent()}}
+             "widgetData": null, "transcription": null, "profileWidgetQuery": null,
+             "profileWidgetData": null, "feedRead": null, "rawUpdate": ${RAW_UPDATE.trimIndent()}}
         """.trimIndent()
 
         val CALLBACK_QUERY_CHAT = """
@@ -331,7 +336,7 @@ class UpdatesProtocolTest {
         val UPDATE_FIELDS = listOf(
             "callbackQuery", "deletedChannelId", "deletedMessageIds", "forumTopicEdit", "guestChatQuery",
             "inlineQuery", "inlineSend", "kind", "message", "rawUpdate", "state", "transcription",
-            "widgetData", "widgetQuery",
+            "widgetData", "widgetQuery", "profileWidgetQuery", "profileWidgetData", "feedRead",
         )
     }
 }

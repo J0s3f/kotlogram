@@ -299,7 +299,7 @@ pub(crate) fn slug_of(url: &str) -> Result<String, String> {
 ///
 /// A peer naming no object is skipped rather than projected without a handle, the same way the
 /// contacts projections treat a missing object.
-fn peers_dto(
+pub(crate) fn peers_dto(
     native: &NativeClient,
     peers: &[tl::enums::Peer],
     chats: &[tl::enums::Chat],

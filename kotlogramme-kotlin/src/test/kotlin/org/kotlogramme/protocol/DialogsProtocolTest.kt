@@ -50,6 +50,7 @@ class DialogsProtocolTest {
         val meta = assertNotNull(dialog.meta)
         assertEquals(true, meta.unreadMark)
         assertEquals(true, meta.viewForumAsMessages)
+        assertEquals(true, meta.spam)
         assertEquals(30, meta.readInboxMaxId)
         assertEquals(29, meta.readOutboxMaxId)
         assertEquals(3, meta.unreadReactionsCount)
@@ -176,7 +177,7 @@ class DialogsProtocolTest {
                       "autofillNewBroadcasts": null, "autofillPublicGroups": null,
                       "autofillNewCorrespondents": null, "unreadMutedPeersCount": null,
                       "unreadUnmutedPeersCount": null, "unreadMutedMessagesCount": null,
-                      "unreadUnmutedMessagesCount": null}}
+                      "unreadUnmutedMessagesCount": null, "spam": true}}
         """.trimIndent()
 
         val FOLDER_META = """
@@ -189,7 +190,7 @@ class DialogsProtocolTest {
                       "folderTitle": "News", "autofillNewBroadcasts": true,
                       "autofillPublicGroups": false, "autofillNewCorrespondents": true,
                       "unreadMutedPeersCount": 4, "unreadUnmutedPeersCount": 5,
-                      "unreadMutedMessagesCount": 6, "unreadUnmutedMessagesCount": 7}}
+                      "unreadMutedMessagesCount": 6, "unreadUnmutedMessagesCount": 7, "spam": null}}
         """.trimIndent()
 
         /** The names a metadata document carries, kept in step with the native projection. */
@@ -198,7 +199,7 @@ class DialogsProtocolTest {
             "folderTitle", "notifySettings", "pts", "readInboxMaxId", "readOutboxMaxId",
             "ttlPeriod", "unreadMark", "unreadMutedMessagesCount", "unreadMutedPeersCount",
             "unreadReactionsCount", "unreadUnmutedMessagesCount", "unreadUnmutedPeersCount",
-            "viewForumAsMessages",
+            "viewForumAsMessages", "spam",
         )
     }
 }

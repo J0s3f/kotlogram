@@ -1,7 +1,10 @@
 package com.github.badoualy.telegram.api
 
 import org.kotlogramme.TelegramException
+import org.kotlogramme.protocol.FeedReadUpdate
 import org.kotlogramme.protocol.ForumTopicEditUpdate
+import org.kotlogramme.protocol.ProfileWidgetDataUpdate
+import org.kotlogramme.protocol.ProfileWidgetQueryUpdate
 import org.kotlogramme.protocol.TranscriptionUpdate
 import org.kotlogramme.protocol.WidgetDataUpdate
 import org.kotlogramme.protocol.WidgetQueryUpdate
@@ -516,6 +519,8 @@ data class Dialog(
     val unreadUnmutedPeersCount: Int? = null,
     val unreadMutedMessagesCount: Int? = null,
     val unreadUnmutedMessagesCount: Int? = null,
+    /** Telegram considers the dialog spam (layer 237); see [Layer237Api.messagesReportNotSpam]. */
+    val spam: Boolean? = null,
 )
 
 /**
@@ -871,7 +876,7 @@ internal fun BridgeDialog.toCompatibility() = Dialog(
     meta?.unreadReactionsCount, meta?.notifySettings?.toCompatibility(), meta?.pts, meta?.ttlPeriod,
     meta?.folderTitle, meta?.autofillNewBroadcasts, meta?.autofillPublicGroups,
     meta?.autofillNewCorrespondents, meta?.unreadMutedPeersCount, meta?.unreadUnmutedPeersCount,
-    meta?.unreadMutedMessagesCount, meta?.unreadUnmutedMessagesCount,
+    meta?.unreadMutedMessagesCount, meta?.unreadUnmutedMessagesCount, meta?.spam,
 )
 
 internal fun BridgeDialogNotifySettings.toCompatibility() =
@@ -909,6 +914,12 @@ data class TypedUpdate(
     val widgetData: WidgetDataUpdate? = null,
     /** Set for `audioTranscribed` (layer 233). */
     val transcription: TranscriptionUpdate? = null,
+    /** Set for `botProfileWidgetQuery` (layer 237). */
+    val profileWidgetQuery: ProfileWidgetQueryUpdate? = null,
+    /** Set for `botProfileWidgetData` (layer 237). */
+    val profileWidgetData: ProfileWidgetDataUpdate? = null,
+    /** Set for `feedRead` (layer 237). */
+    val feedRead: FeedReadUpdate? = null,
 )
 
 /** The state grammers attaches to every update. [date] is epoch milliseconds. */
@@ -1134,7 +1145,8 @@ internal fun BridgeUpdate.toTypedCompatibility() = TypedUpdate(
     kind, message?.toCompatibility(), state?.toCompatibility(), deletedMessageIds, deletedChannelId,
     callbackQuery?.toCompatibility(), inlineQuery?.toCompatibility(), inlineSend?.toCompatibility(),
     guestChatQuery?.toCompatibility(), rawUpdate?.toCompatibility(),
-    forumTopicEdit, widgetQuery, widgetData, transcription,
+    forumTopicEdit, widgetQuery, widgetData, transcription, profileWidgetQuery, profileWidgetData,
+    feedRead,
 )
 
 internal fun BridgeUpdateState.toCompatibility() =

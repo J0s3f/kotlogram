@@ -8,7 +8,7 @@ use grammers_client::tl;
 use serde_json::json;
 
 use super::{chats, files, inline, widgets};
-use crate::dto::update::typed_layer233_update;
+use crate::dto::update::typed_raw_update;
 use crate::payload::PeerTarget;
 
 fn decode<T: for<'de> serde::Deserialize<'de>>(value: serde_json::Value) -> T {
@@ -292,7 +292,7 @@ fn a_forum_topic_edit_projects_only_what_changed() {
         closed: Some(true),
         hidden: None,
     });
-    let dto = typed_layer233_update(&update).expect("a typed update");
+    let dto = typed_raw_update(&update).expect("a typed update");
     assert_eq!(dto.kind, "forumTopicEdited");
     assert_eq!(
         serde_json::to_value(dto.forum_topic_edit.expect("projected")).unwrap(),
@@ -320,7 +320,7 @@ fn a_bot_widget_query_names_its_message() {
         widget_id: Some(4),
         wallet_card: None,
     });
-    let dto = typed_layer233_update(&update).expect("a typed update");
+    let dto = typed_raw_update(&update).expect("a typed update");
     assert_eq!(dto.kind, "botWidgetQuery");
     let value = serde_json::to_value(dto.widget_query.expect("projected")).unwrap();
     assert_eq!(value["queryType"], json!("data"));
@@ -359,7 +359,7 @@ fn an_inline_bot_widget_query_names_its_inline_message() {
         widget_id: None,
         wallet_card: None,
     });
-    let dto = typed_layer233_update(&update).expect("a typed update");
+    let dto = typed_raw_update(&update).expect("a typed update");
     assert_eq!(dto.kind, "inlineBotWidgetQuery");
     let value = serde_json::to_value(dto.widget_query.expect("projected")).unwrap();
     assert_eq!(value["queryType"], json!("sentTransaction"));
@@ -378,7 +378,7 @@ fn a_message_widget_data_update_and_a_transcription_project() {
         pts: 1,
         pts_count: 1,
     });
-    let dto = typed_layer233_update(&data).expect("a typed update");
+    let dto = typed_raw_update(&data).expect("a typed update");
     assert_eq!(dto.kind, "messageWidgetData");
     assert_eq!(
         serde_json::to_value(dto.widget_data.expect("projected")).unwrap(),
@@ -393,7 +393,7 @@ fn a_message_widget_data_update_and_a_transcription_project() {
         transcription_id: 5,
         text: "t".to_owned(),
     });
-    let dto = typed_layer233_update(&transcribed).expect("a typed update");
+    let dto = typed_raw_update(&transcribed).expect("a typed update");
     assert_eq!(dto.kind, "audioTranscribed");
     assert_eq!(
         serde_json::to_value(dto.transcription.expect("projected")).unwrap(),
@@ -408,7 +408,7 @@ fn an_unrelated_update_is_left_to_the_raw_path() {
         pts: 1,
         pts_count: 1,
     });
-    assert!(typed_layer233_update(&update).is_none());
+    assert!(typed_raw_update(&update).is_none());
 }
 
 // ---- routing --------------------------------------------------------------------------------

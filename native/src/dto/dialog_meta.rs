@@ -43,6 +43,8 @@ pub(crate) struct DialogMetaDto {
     pub(crate) unread_mark: Option<bool>,
     /// Show the forum's topics as ordinary messages.
     pub(crate) view_forum_as_messages: Option<bool>,
+    /// Telegram considers the dialog spam (layer 237).
+    pub(crate) spam: Option<bool>,
     pub(crate) read_inbox_max_id: Option<i32>,
     pub(crate) read_outbox_max_id: Option<i32>,
     /// Unread reactions, which the unread count the listing carries does not include.
@@ -91,6 +93,7 @@ fn dialog_meta_dto(raw: &tl::enums::Dialog) -> DialogMetaDto {
         tl::enums::Dialog::Dialog(dialog) => DialogMetaDto {
             unread_mark: Some(dialog.unread_mark),
             view_forum_as_messages: Some(dialog.view_forum_as_messages),
+            spam: Some(dialog.spam),
             read_inbox_max_id: Some(dialog.read_inbox_max_id),
             read_outbox_max_id: Some(dialog.read_outbox_max_id),
             unread_reactions_count: Some(dialog.unread_reactions_count),
@@ -118,6 +121,7 @@ fn dialog_meta_dto(raw: &tl::enums::Dialog) -> DialogMetaDto {
             DialogMetaDto {
                 unread_mark: None,
                 view_forum_as_messages: None,
+                spam: None,
                 read_inbox_max_id: None,
                 read_outbox_max_id: None,
                 unread_reactions_count: None,
@@ -138,6 +142,7 @@ fn dialog_meta_dto(raw: &tl::enums::Dialog) -> DialogMetaDto {
         tl::enums::Dialog::Community(_) => DialogMetaDto {
             unread_mark: None,
             view_forum_as_messages: None,
+            spam: None,
             read_inbox_max_id: None,
             read_outbox_max_id: None,
             unread_reactions_count: None,
@@ -196,6 +201,7 @@ mod tests {
             pinned: true,
             unread_mark: true,
             view_forum_as_messages: true,
+            spam: true,
             peer: raw_peer(),
             top_message: 31,
             read_inbox_max_id: 30,
@@ -256,6 +262,7 @@ mod tests {
             json!({
                 "unreadMark": true,
                 "viewForumAsMessages": true,
+                "spam": true,
                 "readInboxMaxId": 30,
                 "readOutboxMaxId": 29,
                 "unreadReactionsCount": 3,
@@ -287,6 +294,7 @@ mod tests {
             json!({
                 "unreadMark": null,
                 "viewForumAsMessages": null,
+                "spam": null,
                 "readInboxMaxId": null,
                 "readOutboxMaxId": null,
                 "unreadReactionsCount": null,

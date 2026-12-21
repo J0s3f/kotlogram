@@ -224,6 +224,7 @@ mod tests {
             encrypted_requests_disabled: true,
             call_requests_disabled: false,
             unconfirmed: false,
+            sim_bind_primary: false,
             hash: 8_867_911_212_683_051_761,
             device_model: "Pixel 9".to_owned(),
             platform: "Android".to_owned(),

@@ -72,6 +72,8 @@ data class DialogMeta(
     val unreadUnmutedPeersCount: Int? = null,
     val unreadMutedMessagesCount: Int? = null,
     val unreadUnmutedMessagesCount: Int? = null,
+    /** Telegram considers the dialog spam (layer 237). */
+    val spam: Boolean? = null,
 )
 
 /**

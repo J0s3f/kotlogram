@@ -1381,9 +1381,9 @@
     },
     {
       "constructorId": -58066957,
-      "declaration": "dialog#fc89f7f3 flags:# pinned:flags.2?true unread_mark:flags.3?true view_forum_as_messages:flags.6?true peer:Peer top_message:int read_inbox_max_id:int read_outbox_max_id:int unread_count:int unread_mentions_count:int unread_reactions_count:int unread_poll_votes_count:int notify_settings:PeerNotifySettings pts:flags.0?int draft:flags.1?DraftMessage folder_id:flags.4?int ttl_period:flags.5?int = Dialog;",
+      "declaration": "dialog#fc89f7f3 flags:# pinned:flags.2?true unread_mark:flags.3?true view_forum_as_messages:flags.6?true spam:flags.7?true peer:Peer top_message:int read_inbox_max_id:int read_outbox_max_id:int unread_count:int unread_mentions_count:int unread_reactions_count:int unread_poll_votes_count:int notify_settings:PeerNotifySettings pts:flags.0?int draft:flags.1?DraftMessage folder_id:flags.4?int ttl_period:flags.5?int = Dialog;",
       "name": "dialog",
-      "parameters": "flags:# pinned:flags.2?true unread_mark:flags.3?true view_forum_as_messages:flags.6?true peer:Peer top_message:int read_inbox_max_id:int read_outbox_max_id:int unread_count:int unread_mentions_count:int unread_reactions_count:int unread_poll_votes_count:int notify_settings:PeerNotifySettings pts:flags.0?int draft:flags.1?DraftMessage folder_id:flags.4?int ttl_period:flags.5?int",
+      "parameters": "flags:# pinned:flags.2?true unread_mark:flags.3?true view_forum_as_messages:flags.6?true spam:flags.7?true peer:Peer top_message:int read_inbox_max_id:int read_outbox_max_id:int unread_count:int unread_mentions_count:int unread_reactions_count:int unread_poll_votes_count:int notify_settings:PeerNotifySettings pts:flags.0?int draft:flags.1?DraftMessage folder_id:flags.4?int ttl_period:flags.5?int",
       "result": "Dialog"
     },
     {
@@ -1570,9 +1570,9 @@
     },
     {
       "constructorId": 608290891,
-      "declaration": "peerSettings#2441c84b flags:# report_spam:flags.0?true add_contact:flags.1?true block_contact:flags.2?true share_contact:flags.3?true need_contacts_exception:flags.4?true report_geo:flags.5?true autoarchived:flags.7?true invite_members:flags.8?true request_chat_broadcast:flags.10?true business_bot_paused:flags.11?true business_bot_can_reply:flags.12?true geo_distance:flags.6?int request_chat_title:flags.9?string request_chat_date:flags.9?int business_bot_id:flags.13?long business_bot_manage_url:flags.13?string charge_paid_message_stars:flags.14?long registration_month:flags.15?string phone_country:flags.16?string name_change_date:flags.17?int photo_change_date:flags.18?int bot_inviter_id:flags.19?long bot_owner_id:flags.20?long = PeerSettings;",
+      "declaration": "peerSettings#2441c84b flags:# report_spam:flags.0?true add_contact:flags.1?true block_contact:flags.2?true share_contact:flags.3?true need_contacts_exception:flags.4?true report_geo:flags.5?true autoarchived:flags.7?true invite_members:flags.8?true request_chat_broadcast:flags.10?true business_bot_paused:flags.11?true business_bot_can_reply:flags.12?true spam:flags.21?true geo_distance:flags.6?int request_chat_title:flags.9?string request_chat_date:flags.9?int business_bot_id:flags.13?long business_bot_manage_url:flags.13?string charge_paid_message_stars:flags.14?long registration_month:flags.15?string phone_country:flags.16?string name_change_date:flags.17?int photo_change_date:flags.18?int bot_inviter_id:flags.19?long bot_owner_id:flags.20?long = PeerSettings;",
       "name": "peerSettings",
-      "parameters": "flags:# report_spam:flags.0?true add_contact:flags.1?true block_contact:flags.2?true share_contact:flags.3?true need_contacts_exception:flags.4?true report_geo:flags.5?true autoarchived:flags.7?true invite_members:flags.8?true request_chat_broadcast:flags.10?true business_bot_paused:flags.11?true business_bot_can_reply:flags.12?true geo_distance:flags.6?int request_chat_title:flags.9?string request_chat_date:flags.9?int business_bot_id:flags.13?long business_bot_manage_url:flags.13?string charge_paid_message_stars:flags.14?long registration_month:flags.15?string phone_country:flags.16?string name_change_date:flags.17?int photo_change_date:flags.18?int bot_inviter_id:flags.19?long bot_owner_id:flags.20?long",
+      "parameters": "flags:# report_spam:flags.0?true add_contact:flags.1?true block_contact:flags.2?true share_contact:flags.3?true need_contacts_exception:flags.4?true report_geo:flags.5?true autoarchived:flags.7?true invite_members:flags.8?true request_chat_broadcast:flags.10?true business_bot_paused:flags.11?true business_bot_can_reply:flags.12?true spam:flags.21?true geo_distance:flags.6?int request_chat_title:flags.9?string request_chat_date:flags.9?int business_bot_id:flags.13?long business_bot_manage_url:flags.13?string charge_paid_message_stars:flags.14?long registration_month:flags.15?string phone_country:flags.16?string name_change_date:flags.17?int photo_change_date:flags.18?int bot_inviter_id:flags.19?long bot_owner_id:flags.20?long",
       "result": "PeerSettings"
     },
     {
@@ -1660,10 +1660,10 @@
       "result": "ReportReason"
     },
     {
-      "constructorId": -1190384899,
-      "declaration": "userFull#b90c2afd flags:# blocked:flags.0?true phone_calls_available:flags.4?true phone_calls_private:flags.5?true can_pin_message:flags.7?true has_scheduled:flags.12?true video_calls_available:flags.13?true voice_messages_forbidden:flags.20?true translations_disabled:flags.23?true stories_pinned_available:flags.26?true blocked_my_stories_from:flags.27?true wallpaper_overridden:flags.28?true contact_require_premium:flags.29?true read_dates_private:flags.30?true flags2:# sponsored_enabled:flags2.7?true can_view_revenue:flags2.9?true bot_can_manage_emoji_status:flags2.10?true display_gifts_button:flags2.16?true noforwards_my_enabled:flags2.23?true noforwards_peer_enabled:flags2.24?true unofficial_security_risk:flags2.26?true id:long about:flags.1?string settings:PeerSettings personal_photo:flags.21?Photo profile_photo:flags.2?Photo fallback_photo:flags.22?Photo notify_settings:PeerNotifySettings bot_info:flags.3?BotInfo pinned_msg_id:flags.6?int common_chats_count:int folder_id:flags.11?int ttl_period:flags.14?int theme:flags.15?ChatTheme private_forward_name:flags.16?string bot_group_admin_rights:flags.17?ChatAdminRights bot_broadcast_admin_rights:flags.18?ChatAdminRights wallpaper:flags.24?WallPaper stories:flags.25?PeerStories business_work_hours:flags2.0?BusinessWorkHours business_location:flags2.1?BusinessLocation business_greeting_message:flags2.2?BusinessGreetingMessage business_away_message:flags2.3?BusinessAwayMessage business_intro:flags2.4?BusinessIntro birthday:flags2.5?Birthday personal_channel_id:flags2.6?long personal_channel_message:flags2.6?int stargifts_count:flags2.8?int starref_program:flags2.11?StarRefProgram bot_verification:flags2.12?BotVerification send_paid_messages_stars:flags2.14?long disallowed_gifts:flags2.15?DisallowedGiftsSettings stars_rating:flags2.17?StarsRating stars_my_pending_rating:flags2.18?StarsRating stars_my_pending_rating_date:flags2.18?int main_tab:flags2.20?ProfileTab saved_music:flags2.21?Document note:flags2.22?TextWithEntities bot_manager_id:flags2.25?long wallet_card:flags2.19?wallet.Card share_theme:flags2.27?ShareTheme = UserFull;",
+      "constructorId": 315061421,
+      "declaration": "userFull#12c774ad flags:# blocked:flags.0?true phone_calls_available:flags.4?true phone_calls_private:flags.5?true can_pin_message:flags.7?true has_scheduled:flags.12?true video_calls_available:flags.13?true voice_messages_forbidden:flags.20?true translations_disabled:flags.23?true stories_pinned_available:flags.26?true blocked_my_stories_from:flags.27?true wallpaper_overridden:flags.28?true contact_require_premium:flags.29?true read_dates_private:flags.30?true flags2:# sponsored_enabled:flags2.7?true can_view_revenue:flags2.9?true bot_can_manage_emoji_status:flags2.10?true display_gifts_button:flags2.16?true noforwards_my_enabled:flags2.23?true noforwards_peer_enabled:flags2.24?true unofficial_security_risk:flags2.26?true id:long about:flags.1?string settings:PeerSettings personal_photo:flags.21?Photo profile_photo:flags.2?Photo fallback_photo:flags.22?Photo notify_settings:PeerNotifySettings bot_info:flags.3?BotInfo pinned_msg_id:flags.6?int common_chats_count:int folder_id:flags.11?int ttl_period:flags.14?int theme:flags.15?ChatTheme private_forward_name:flags.16?string bot_group_admin_rights:flags.17?ChatAdminRights bot_broadcast_admin_rights:flags.18?ChatAdminRights wallpaper:flags.24?WallPaper stories:flags.25?PeerStories business_work_hours:flags2.0?BusinessWorkHours business_location:flags2.1?BusinessLocation business_greeting_message:flags2.2?BusinessGreetingMessage business_away_message:flags2.3?BusinessAwayMessage business_intro:flags2.4?BusinessIntro birthday:flags2.5?Birthday personal_channel_id:flags2.6?long personal_channel_message:flags2.6?int stargifts_count:flags2.8?int starref_program:flags2.11?StarRefProgram bot_verification:flags2.12?BotVerification send_paid_messages_stars:flags2.14?long disallowed_gifts:flags2.15?DisallowedGiftsSettings stars_rating:flags2.17?StarsRating stars_my_pending_rating:flags2.18?StarsRating stars_my_pending_rating_date:flags2.18?int main_tab:flags2.20?ProfileTab saved_music:flags2.21?Document note:flags2.22?TextWithEntities bot_manager_id:flags2.25?long wallet_card:flags2.19?wallet.Card share_theme:flags2.27?ShareTheme bot_profile_widget:flags2.28?BotProfileWidget = UserFull;",
       "name": "userFull",
-      "parameters": "flags:# blocked:flags.0?true phone_calls_available:flags.4?true phone_calls_private:flags.5?true can_pin_message:flags.7?true has_scheduled:flags.12?true video_calls_available:flags.13?true voice_messages_forbidden:flags.20?true translations_disabled:flags.23?true stories_pinned_available:flags.26?true blocked_my_stories_from:flags.27?true wallpaper_overridden:flags.28?true contact_require_premium:flags.29?true read_dates_private:flags.30?true flags2:# sponsored_enabled:flags2.7?true can_view_revenue:flags2.9?true bot_can_manage_emoji_status:flags2.10?true display_gifts_button:flags2.16?true noforwards_my_enabled:flags2.23?true noforwards_peer_enabled:flags2.24?true unofficial_security_risk:flags2.26?true id:long about:flags.1?string settings:PeerSettings personal_photo:flags.21?Photo profile_photo:flags.2?Photo fallback_photo:flags.22?Photo notify_settings:PeerNotifySettings bot_info:flags.3?BotInfo pinned_msg_id:flags.6?int common_chats_count:int folder_id:flags.11?int ttl_period:flags.14?int theme:flags.15?ChatTheme private_forward_name:flags.16?string bot_group_admin_rights:flags.17?ChatAdminRights bot_broadcast_admin_rights:flags.18?ChatAdminRights wallpaper:flags.24?WallPaper stories:flags.25?PeerStories business_work_hours:flags2.0?BusinessWorkHours business_location:flags2.1?BusinessLocation business_greeting_message:flags2.2?BusinessGreetingMessage business_away_message:flags2.3?BusinessAwayMessage business_intro:flags2.4?BusinessIntro birthday:flags2.5?Birthday personal_channel_id:flags2.6?long personal_channel_message:flags2.6?int stargifts_count:flags2.8?int starref_program:flags2.11?StarRefProgram bot_verification:flags2.12?BotVerification send_paid_messages_stars:flags2.14?long disallowed_gifts:flags2.15?DisallowedGiftsSettings stars_rating:flags2.17?StarsRating stars_my_pending_rating:flags2.18?StarsRating stars_my_pending_rating_date:flags2.18?int main_tab:flags2.20?ProfileTab saved_music:flags2.21?Document note:flags2.22?TextWithEntities bot_manager_id:flags2.25?long wallet_card:flags2.19?wallet.Card share_theme:flags2.27?ShareTheme",
+      "parameters": "flags:# blocked:flags.0?true phone_calls_available:flags.4?true phone_calls_private:flags.5?true can_pin_message:flags.7?true has_scheduled:flags.12?true video_calls_available:flags.13?true voice_messages_forbidden:flags.20?true translations_disabled:flags.23?true stories_pinned_available:flags.26?true blocked_my_stories_from:flags.27?true wallpaper_overridden:flags.28?true contact_require_premium:flags.29?true read_dates_private:flags.30?true flags2:# sponsored_enabled:flags2.7?true can_view_revenue:flags2.9?true bot_can_manage_emoji_status:flags2.10?true display_gifts_button:flags2.16?true noforwards_my_enabled:flags2.23?true noforwards_peer_enabled:flags2.24?true unofficial_security_risk:flags2.26?true id:long about:flags.1?string settings:PeerSettings personal_photo:flags.21?Photo profile_photo:flags.2?Photo fallback_photo:flags.22?Photo notify_settings:PeerNotifySettings bot_info:flags.3?BotInfo pinned_msg_id:flags.6?int common_chats_count:int folder_id:flags.11?int ttl_period:flags.14?int theme:flags.15?ChatTheme private_forward_name:flags.16?string bot_group_admin_rights:flags.17?ChatAdminRights bot_broadcast_admin_rights:flags.18?ChatAdminRights wallpaper:flags.24?WallPaper stories:flags.25?PeerStories business_work_hours:flags2.0?BusinessWorkHours business_location:flags2.1?BusinessLocation business_greeting_message:flags2.2?BusinessGreetingMessage business_away_message:flags2.3?BusinessAwayMessage business_intro:flags2.4?BusinessIntro birthday:flags2.5?Birthday personal_channel_id:flags2.6?long personal_channel_message:flags2.6?int stargifts_count:flags2.8?int starref_program:flags2.11?StarRefProgram bot_verification:flags2.12?BotVerification send_paid_messages_stars:flags2.14?long disallowed_gifts:flags2.15?DisallowedGiftsSettings stars_rating:flags2.17?StarsRating stars_my_pending_rating:flags2.18?StarsRating stars_my_pending_rating_date:flags2.18?int main_tab:flags2.20?ProfileTab saved_music:flags2.21?Document note:flags2.22?TextWithEntities bot_manager_id:flags2.25?long wallet_card:flags2.19?wallet.Card share_theme:flags2.27?ShareTheme bot_profile_widget:flags2.28?BotProfileWidget",
       "result": "UserFull"
     },
     {
@@ -3158,6 +3158,48 @@
       "result": "Update"
     },
     {
+      "constructorId": -1444874970,
+      "declaration": "updateBotProfileWidgetQuery#a9e0f526 flags:# query_id:long query_type:WidgetQueryType user_id:long data:bytes wallet_card:flags.0?wallet.Card = Update;",
+      "name": "updateBotProfileWidgetQuery",
+      "parameters": "flags:# query_id:long query_type:WidgetQueryType user_id:long data:bytes wallet_card:flags.0?wallet.Card",
+      "result": "Update"
+    },
+    {
+      "constructorId": -389670232,
+      "declaration": "updateBotProfileWidgetData#e8c61aa8 bot_id:long chat_data:string = Update;",
+      "name": "updateBotProfileWidgetData",
+      "parameters": "bot_id:long chat_data:string",
+      "result": "Update"
+    },
+    {
+      "constructorId": -1899234323,
+      "declaration": "updateBotProfileWidget#8ecbfbed flags:# bot_id:long widget:flags.0?BotProfileWidget = Update;",
+      "name": "updateBotProfileWidget",
+      "parameters": "flags:# bot_id:long widget:flags.0?BotProfileWidget",
+      "result": "Update"
+    },
+    {
+      "constructorId": 1951948721,
+      "declaration": "updateReadFeed#74585fb1 flags:# filter_id:int max_position:FeedPosition unread_count:flags.0?int unread_muted_count:flags.0?int = Update;",
+      "name": "updateReadFeed",
+      "parameters": "flags:# filter_id:int max_position:FeedPosition unread_count:flags.0?int unread_muted_count:flags.0?int",
+      "result": "Update"
+    },
+    {
+      "constructorId": -978470203,
+      "declaration": "updateSimBindState#c5adbac5 state:account.SimBindState = Update;",
+      "name": "updateSimBindState",
+      "parameters": "state:account.SimBindState",
+      "result": "Update"
+    },
+    {
+      "constructorId": -1239997010,
+      "declaration": "updateForYouSettings#b61725ae settings:FeedSettings = Update;",
+      "name": "updateForYouSettings",
+      "parameters": "settings:FeedSettings",
+      "result": "Update"
+    },
+    {
       "constructorId": -1519637954,
       "declaration": "updates.state#a56c2a3e pts:int qts:int date:int seq:int unread_count:int = updates.State;",
       "name": "updates.state",
@@ -4188,9 +4230,9 @@
     },
     {
       "constructorId": -1392388579,
-      "declaration": "authorization#ad01d61d flags:# current:flags.0?true official_app:flags.1?true password_pending:flags.2?true encrypted_requests_disabled:flags.3?true call_requests_disabled:flags.4?true unconfirmed:flags.5?true hash:long device_model:string platform:string system_version:string api_id:int app_name:string app_version:string date_created:int date_active:int ip:string country:string region:string = Authorization;",
+      "declaration": "authorization#ad01d61d flags:# current:flags.0?true official_app:flags.1?true password_pending:flags.2?true encrypted_requests_disabled:flags.3?true call_requests_disabled:flags.4?true unconfirmed:flags.5?true sim_bind_primary:flags.6?true hash:long device_model:string platform:string system_version:string api_id:int app_name:string app_version:string date_created:int date_active:int ip:string country:string region:string = Authorization;",
       "name": "authorization",
-      "parameters": "flags:# current:flags.0?true official_app:flags.1?true password_pending:flags.2?true encrypted_requests_disabled:flags.3?true call_requests_disabled:flags.4?true unconfirmed:flags.5?true hash:long device_model:string platform:string system_version:string api_id:int app_name:string app_version:string date_created:int date_active:int ip:string country:string region:string",
+      "parameters": "flags:# current:flags.0?true official_app:flags.1?true password_pending:flags.2?true encrypted_requests_disabled:flags.3?true call_requests_disabled:flags.4?true unconfirmed:flags.5?true sim_bind_primary:flags.6?true hash:long device_model:string platform:string system_version:string api_id:int app_name:string app_version:string date_created:int date_active:int ip:string country:string region:string",
       "result": "Authorization"
     },
     {
@@ -8387,10 +8429,10 @@
       "result": "SponsoredMessage"
     },
     {
-      "constructorId": -2464403,
-      "declaration": "messages.sponsoredMessages#ffda656d flags:# posts_between:flags.0?int start_delay:flags.1?int between_delay:flags.2?int messages:Vector<SponsoredMessage> chats:Vector<Chat> users:Vector<User> = messages.SponsoredMessages;",
+      "constructorId": -1700475233,
+      "declaration": "messages.sponsoredMessages#9aa4ce9f flags:# posts_between:flags.0?int start_delay:flags.1?int between_delay:flags.2?int first_after_posts:flags.3?int messages:Vector<SponsoredMessage> chats:Vector<Chat> users:Vector<User> = messages.SponsoredMessages;",
       "name": "messages.sponsoredMessages",
-      "parameters": "flags:# posts_between:flags.0?int start_delay:flags.1?int between_delay:flags.2?int messages:Vector<SponsoredMessage> chats:Vector<Chat> users:Vector<User>",
+      "parameters": "flags:# posts_between:flags.0?int start_delay:flags.1?int between_delay:flags.2?int first_after_posts:flags.3?int messages:Vector<SponsoredMessage> chats:Vector<Chat> users:Vector<User>",
       "result": "messages.SponsoredMessages"
     },
     {
@@ -10467,9 +10509,9 @@
     },
     {
       "constructorId": 825922887,
-      "declaration": "starGift#313a9547 flags:# limited:flags.0?true sold_out:flags.1?true birthday:flags.2?true require_premium:flags.7?true limited_per_user:flags.8?true peer_color_available:flags.10?true auction:flags.11?true id:long sticker:Document stars:long availability_remains:flags.0?int availability_total:flags.0?int availability_resale:flags.4?long convert_stars:long first_sale_date:flags.1?int last_sale_date:flags.1?int upgrade_stars:flags.3?long resell_min_stars:flags.4?long title:flags.5?string released_by:flags.6?Peer per_user_total:flags.8?int per_user_remains:flags.8?int locked_until_date:flags.9?int auction_slug:flags.11?string gifts_per_round:flags.11?int auction_start_date:flags.11?int upgrade_variants:flags.12?int background:flags.13?StarGiftBackground = StarGift;",
+      "declaration": "starGift#313a9547 flags:# limited:flags.0?true sold_out:flags.1?true birthday:flags.2?true require_premium:flags.7?true limited_per_user:flags.8?true peer_color_available:flags.10?true auction:flags.11?true new:flags.14?true id:long sticker:Document stars:long availability_remains:flags.0?int availability_total:flags.0?int availability_resale:flags.4?long convert_stars:long first_sale_date:flags.1?int last_sale_date:flags.1?int upgrade_stars:flags.3?long resell_min_stars:flags.4?long title:flags.5?string released_by:flags.6?Peer per_user_total:flags.8?int per_user_remains:flags.8?int locked_until_date:flags.9?int auction_slug:flags.11?string gifts_per_round:flags.11?int auction_start_date:flags.11?int upgrade_variants:flags.12?int background:flags.13?StarGiftBackground = StarGift;",
       "name": "starGift",
-      "parameters": "flags:# limited:flags.0?true sold_out:flags.1?true birthday:flags.2?true require_premium:flags.7?true limited_per_user:flags.8?true peer_color_available:flags.10?true auction:flags.11?true id:long sticker:Document stars:long availability_remains:flags.0?int availability_total:flags.0?int availability_resale:flags.4?long convert_stars:long first_sale_date:flags.1?int last_sale_date:flags.1?int upgrade_stars:flags.3?long resell_min_stars:flags.4?long title:flags.5?string released_by:flags.6?Peer per_user_total:flags.8?int per_user_remains:flags.8?int locked_until_date:flags.9?int auction_slug:flags.11?string gifts_per_round:flags.11?int auction_start_date:flags.11?int upgrade_variants:flags.12?int background:flags.13?StarGiftBackground",
+      "parameters": "flags:# limited:flags.0?true sold_out:flags.1?true birthday:flags.2?true require_premium:flags.7?true limited_per_user:flags.8?true peer_color_available:flags.10?true auction:flags.11?true new:flags.14?true id:long sticker:Document stars:long availability_remains:flags.0?int availability_total:flags.0?int availability_resale:flags.4?long convert_stars:long first_sale_date:flags.1?int last_sale_date:flags.1?int upgrade_stars:flags.3?long resell_min_stars:flags.4?long title:flags.5?string released_by:flags.6?Peer per_user_total:flags.8?int per_user_remains:flags.8?int locked_until_date:flags.9?int auction_slug:flags.11?string gifts_per_round:flags.11?int auction_start_date:flags.11?int upgrade_variants:flags.12?int background:flags.13?StarGiftBackground",
       "result": "StarGift"
     },
     {
@@ -11327,10 +11369,10 @@
       "result": "KeyboardButtonStyle"
     },
     {
-      "constructorId": 1076577429,
-      "declaration": "inputMessageReadMetric#402b4495 msg_id:int view_id:long time_in_view_ms:int active_time_in_view_ms:int height_to_viewport_ratio_permille:int seen_range_ratio_permille:int = InputMessageReadMetric;",
+      "constructorId": -359676915,
+      "declaration": "inputMessageReadMetric#ea8fc40d msg_id:int view_id:long time_in_view_ms:int active_time_in_view_ms:int height_to_viewport_ratio_permille:int seen_range_ratio_permille:int flags:# recommendation_id:flags.0?long recommendation_rank:flags.1?int recommendation_role:flags.2?string surface:flags.3?string event_time:flags.4?int = InputMessageReadMetric;",
       "name": "inputMessageReadMetric",
-      "parameters": "msg_id:int view_id:long time_in_view_ms:int active_time_in_view_ms:int height_to_viewport_ratio_permille:int seen_range_ratio_permille:int",
+      "parameters": "msg_id:int view_id:long time_in_view_ms:int active_time_in_view_ms:int height_to_viewport_ratio_permille:int seen_range_ratio_permille:int flags:# recommendation_id:flags.0?long recommendation_rank:flags.1?int recommendation_role:flags.2?string surface:flags.3?string event_time:flags.4?int",
       "result": "InputMessageReadMetric"
     },
     {
@@ -11908,6 +11950,13 @@
       "result": "WalletTransactionPeer"
     },
     {
+      "constructorId": -1619557385,
+      "declaration": "walletTransactionPeerStaking#9f7783f7 action:WalletStakingAction = WalletTransactionPeer;",
+      "name": "walletTransactionPeerStaking",
+      "parameters": "action:WalletStakingAction",
+      "result": "WalletTransactionPeer"
+    },
+    {
       "constructorId": -1792163517,
       "declaration": "walletTransaction#952dc143 flags:# incoming:flags.0?true gasless:flags.1?true failed:flags.2?true key_change:flags.5?true comment_encrypted:flags.6?true suspected_spam:flags.8?true id:string amount:long fee:long date:int peer:WalletTransactionPeer comment:flags.3?string tx_hash:flags.4?string nft:flags.7?wallet.NftItem = WalletTransaction;",
       "name": "walletTransaction",
@@ -12298,6 +12347,209 @@
       "name": "transcriptionModel",
       "parameters": "document:Document languages:Vector<string> version:int",
       "result": "TranscriptionModel"
+    },
+    {
+      "constructorId": 2082111522,
+      "declaration": "botProfileWidget#7c1a8022 flags:# can_query:flags.0?true background_query:flags.1?true payload:bytes public_data:flags.2?string public_data_hash:flags.2?long chat_data:flags.3?string = BotProfileWidget;",
+      "name": "botProfileWidget",
+      "parameters": "flags:# can_query:flags.0?true background_query:flags.1?true payload:bytes public_data:flags.2?string public_data_hash:flags.2?long chat_data:flags.3?string",
+      "result": "BotProfileWidget"
+    },
+    {
+      "constructorId": 1348066419,
+      "declaration": "feedPosition#5059dc73 date:int peer:Peer id:int = FeedPosition;",
+      "name": "feedPosition",
+      "parameters": "date:int peer:Peer id:int",
+      "result": "FeedPosition"
+    },
+    {
+      "constructorId": -945711390,
+      "declaration": "feed.feedMessagesNotModified#c7a196e2 settings:FeedSettings = feed.FeedMessages;",
+      "name": "feed.feedMessagesNotModified",
+      "parameters": "settings:FeedSettings",
+      "result": "feed.FeedMessages"
+    },
+    {
+      "constructorId": -1250931436,
+      "declaration": "feed.feedMessages#b5704d14 flags:# settings:FeedSettings max_position:flags.0?FeedPosition min_position:flags.1?FeedPosition read_max_position:flags.2?FeedPosition messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = feed.FeedMessages;",
+      "name": "feed.feedMessages",
+      "parameters": "flags:# settings:FeedSettings max_position:flags.0?FeedPosition min_position:flags.1?FeedPosition read_max_position:flags.2?FeedPosition messages:Vector<Message> chats:Vector<Chat> users:Vector<User>",
+      "result": "feed.FeedMessages"
+    },
+    {
+      "constructorId": 2121511845,
+      "declaration": "feedItemMessage#7e73b3a5 message:Message = FeedItem;",
+      "name": "feedItemMessage",
+      "parameters": "message:Message",
+      "result": "FeedItem"
+    },
+    {
+      "constructorId": 1697598577,
+      "declaration": "feedItemMessageGroup#652f4c71 messages:Vector<Message> = FeedItem;",
+      "name": "feedItemMessageGroup",
+      "parameters": "messages:Vector<Message>",
+      "result": "FeedItem"
+    },
+    {
+      "constructorId": 1810307195,
+      "declaration": "feedItemInterestCategories#6be7187b = FeedItem;",
+      "name": "feedItemInterestCategories",
+      "parameters": "",
+      "result": "FeedItem"
+    },
+    {
+      "constructorId": -1096716611,
+      "declaration": "feed.forYouFeed#bea16ebd flags:# items:Vector<FeedItem> chats:Vector<Chat> users:Vector<User> recommendation_id:flags.0?long = feed.ForYouFeed;",
+      "name": "feed.forYouFeed",
+      "parameters": "flags:# items:Vector<FeedItem> chats:Vector<Chat> users:Vector<User> recommendation_id:flags.0?long",
+      "result": "feed.ForYouFeed"
+    },
+    {
+      "constructorId": 1816553187,
+      "declaration": "feed.interestCategory#6c4666e3 flags:# id:int title:string emoji:flags.0?string emoji_document_id:flags.1?long = feed.InterestCategory;",
+      "name": "feed.interestCategory",
+      "parameters": "flags:# id:int title:string emoji:flags.0?string emoji_document_id:flags.1?long",
+      "result": "feed.InterestCategory"
+    },
+    {
+      "constructorId": 2043617685,
+      "declaration": "feed.interestCategoriesNotModified#79cf2195 = feed.InterestCategories;",
+      "name": "feed.interestCategoriesNotModified",
+      "parameters": "",
+      "result": "feed.InterestCategories"
+    },
+    {
+      "constructorId": -323604576,
+      "declaration": "feed.interestCategories#ecb62fa0 categories:Vector<feed.InterestCategory> selected:Vector<int> = feed.InterestCategories;",
+      "name": "feed.interestCategories",
+      "parameters": "categories:Vector<feed.InterestCategory> selected:Vector<int>",
+      "result": "feed.InterestCategories"
+    },
+    {
+      "constructorId": 1871255310,
+      "declaration": "inputFeedEvent#6f89170e peer:InputPeer msg_id:int action:string surface:string flags:# recommendation_id:flags.0?long recommendation_rank:flags.1?int recommendation_role:flags.2?string kind:flags.3?string duration_ms:flags.4?int event_time:flags.5?int random_id:flags.6?long = InputFeedEvent;",
+      "name": "inputFeedEvent",
+      "parameters": "peer:InputPeer msg_id:int action:string surface:string flags:# recommendation_id:flags.0?long recommendation_rank:flags.1?int recommendation_role:flags.2?string kind:flags.3?string duration_ms:flags.4?int event_time:flags.5?int random_id:flags.6?long",
+      "result": "InputFeedEvent"
+    },
+    {
+      "constructorId": 389459662,
+      "declaration": "voipModel#1736aece document:Document version:int = VoipModel;",
+      "name": "voipModel",
+      "parameters": "document:Document version:int",
+      "result": "VoipModel"
+    },
+    {
+      "constructorId": 2012441587,
+      "declaration": "walletStakingInfo#77f36bf3 flags:# halted:flags.0?true deposits_closed:flags.1?true apr:double staked:long available:long pending_ton:long round_closes_at:int = wallet.StakingInfo;",
+      "name": "walletStakingInfo",
+      "parameters": "flags:# halted:flags.0?true deposits_closed:flags.1?true apr:double staked:long available:long pending_ton:long round_closes_at:int",
+      "result": "wallet.StakingInfo"
+    },
+    {
+      "constructorId": 1050820527,
+      "declaration": "walletStakingPrepared#3ea23faf destination:string value:long body:bytes = wallet.StakingPrepared;",
+      "name": "walletStakingPrepared",
+      "parameters": "destination:string value:long body:bytes",
+      "result": "wallet.StakingPrepared"
+    },
+    {
+      "constructorId": 1438248251,
+      "declaration": "walletStakingActionDeposit#55b9ed3b = WalletStakingAction;",
+      "name": "walletStakingActionDeposit",
+      "parameters": "",
+      "result": "WalletStakingAction"
+    },
+    {
+      "constructorId": 253279603,
+      "declaration": "walletStakingActionWithdraw#f18bd73 = WalletStakingAction;",
+      "name": "walletStakingActionWithdraw",
+      "parameters": "",
+      "result": "WalletStakingAction"
+    },
+    {
+      "constructorId": 887385256,
+      "declaration": "walletStakingActionWithdrawPending#34e46ca8 = WalletStakingAction;",
+      "name": "walletStakingActionWithdrawPending",
+      "parameters": "",
+      "result": "WalletStakingAction"
+    },
+    {
+      "constructorId": -1435250689,
+      "declaration": "inputSimInfo#aa73cfff flags:# ambiguous:flags.1?true subscription_id:flags.0?int carrier:flags.2?string ios_token:flags.3?string = InputSimInfo;",
+      "name": "inputSimInfo",
+      "parameters": "flags:# ambiguous:flags.1?true subscription_id:flags.0?int carrier:flags.2?string ios_token:flags.3?string",
+      "result": "InputSimInfo"
+    },
+    {
+      "constructorId": 619505180,
+      "declaration": "inputSimBindDiagnosticSubscription#24ece61c flags:# subscription_id:int slot_index:flags.0?int sim_state:flags.1?int home_mcc_mnc:flags.2?string = InputSimBindDiagnosticSubscription;",
+      "name": "inputSimBindDiagnosticSubscription",
+      "parameters": "flags:# subscription_id:int slot_index:flags.0?int sim_state:flags.1?int home_mcc_mnc:flags.2?string",
+      "result": "InputSimBindDiagnosticSubscription"
+    },
+    {
+      "constructorId": -900221194,
+      "declaration": "inputSimBindDiagnosticEvent#ca57b6f6 flags:# sim_present:flags.11?true sim_changed:flags.12?true event_id:string correlation_id:flags.14?string trigger:string network:string client_date:int subscriptions:flags.0?Vector<InputSimBindDiagnosticSubscription> active_subscription_count:flags.1?int background_seconds:flags.2?int check_duration_ms:flags.3?int reason:flags.4?string ui_event:flags.5?string local_bound_subscription_id:flags.6?int code_entry:flags.7?string retriever_result:flags.8?string retriever_error:flags.15?string cached_state_age_seconds:flags.9?int last_server_outcome:flags.10?string sim:flags.13?InputSimInfo = InputSimBindDiagnosticEvent;",
+      "name": "inputSimBindDiagnosticEvent",
+      "parameters": "flags:# sim_present:flags.11?true sim_changed:flags.12?true event_id:string correlation_id:flags.14?string trigger:string network:string client_date:int subscriptions:flags.0?Vector<InputSimBindDiagnosticSubscription> active_subscription_count:flags.1?int background_seconds:flags.2?int check_duration_ms:flags.3?int reason:flags.4?string ui_event:flags.5?string local_bound_subscription_id:flags.6?int code_entry:flags.7?string retriever_result:flags.8?string retriever_error:flags.15?string cached_state_age_seconds:flags.9?int last_server_outcome:flags.10?string sim:flags.13?InputSimInfo",
+      "result": "InputSimBindDiagnosticEvent"
+    },
+    {
+      "constructorId": 245892240,
+      "declaration": "account.simBindState#ea80490 flags:# bound:flags.0?true primary:flags.1?true weak:flags.2?true required:flags.4?true restricted:flags.5?true until_date:flags.3?int = account.SimBindState;",
+      "name": "account.simBindState",
+      "parameters": "flags:# bound:flags.0?true primary:flags.1?true weak:flags.2?true required:flags.4?true restricted:flags.5?true until_date:flags.3?int",
+      "result": "account.SimBindState"
+    },
+    {
+      "constructorId": 2047481077,
+      "declaration": "account.simBindChallenge#7a0a14f5 token:string expires:int numbers:Vector<string> = account.SimBindChallenge;",
+      "name": "account.simBindChallenge",
+      "parameters": "token:string expires:int numbers:Vector<string>",
+      "result": "account.SimBindChallenge"
+    },
+    {
+      "constructorId": 333913276,
+      "declaration": "feedSourcesSettings#13e71cbc flags:# exclude_archive:flags.0?true filter_ids:flags.1?Vector<int> = FeedSourcesSettings;",
+      "name": "feedSourcesSettings",
+      "parameters": "flags:# exclude_archive:flags.0?true filter_ids:flags.1?Vector<int>",
+      "result": "FeedSourcesSettings"
+    },
+    {
+      "constructorId": 1913803262,
+      "declaration": "feedSettings#721251fe flags:# exclude_archive:flags.0?true open_added:flags.1?true expanded_view:flags.4?true filter_ids:Vector<int> for_you_translate_to_lang:flags.2?string for_you_do_not_translate_langs:flags.3?Vector<string> = FeedSettings;",
+      "name": "feedSettings",
+      "parameters": "flags:# exclude_archive:flags.0?true open_added:flags.1?true expanded_view:flags.4?true filter_ids:Vector<int> for_you_translate_to_lang:flags.2?string for_you_do_not_translate_langs:flags.3?Vector<string>",
+      "result": "FeedSettings"
+    },
+    {
+      "constructorId": -2046282663,
+      "declaration": "inputFeedPost#86083459 peer:InputPeer msg_id:int = InputFeedPost;",
+      "name": "inputFeedPost",
+      "parameters": "peer:InputPeer msg_id:int",
+      "result": "InputFeedPost"
+    },
+    {
+      "constructorId": -339947570,
+      "declaration": "inputFeedPostText#ebbccfce text:TextWithEntities = InputFeedPost;",
+      "name": "inputFeedPostText",
+      "parameters": "text:TextWithEntities",
+      "result": "InputFeedPost"
+    },
+    {
+      "constructorId": -1310347068,
+      "declaration": "feed.hiddenChannel#b1e5b0c4 peer:Peer hidden_at:int = feed.HiddenChannel;",
+      "name": "feed.hiddenChannel",
+      "parameters": "peer:Peer hidden_at:int",
+      "result": "feed.HiddenChannel"
+    },
+    {
+      "constructorId": 173820154,
+      "declaration": "feed.hiddenChannels#a5c48fa count:int items:Vector<feed.HiddenChannel> chats:Vector<Chat> users:Vector<User> next_offset:string = feed.HiddenChannels;",
+      "name": "feed.hiddenChannels",
+      "parameters": "count:int items:Vector<feed.HiddenChannel> chats:Vector<Chat> users:Vector<User> next_offset:string",
+      "result": "feed.HiddenChannels"
     }
   ],
   "format": "kotlogram-raw-schema/v1",
@@ -13484,6 +13736,55 @@
       "name": "account.deleteWebBrowserSettingsExceptions",
       "parameters": "",
       "result": "account.WebBrowserSettings"
+    },
+    {
+      "constructorId": -1882636409,
+      "declaration": "account.requestSimBind#8fc93f87 settings:CodeSettings = auth.SentCode;",
+      "name": "account.requestSimBind",
+      "parameters": "settings:CodeSettings",
+      "result": "auth.SentCode"
+    },
+    {
+      "constructorId": 1840987710,
+      "declaration": "account.confirmSimBind#6dbb3e3e flags:# phone_code_hash:string phone_code:string sim:flags.0?InputSimInfo = Updates;",
+      "name": "account.confirmSimBind",
+      "parameters": "flags:# phone_code_hash:string phone_code:string sim:flags.0?InputSimInfo",
+      "result": "Updates"
+    },
+    {
+      "constructorId": -456532258,
+      "declaration": "account.requestSimBindOutbound#e4c9dede = account.SimBindChallenge;",
+      "name": "account.requestSimBindOutbound",
+      "parameters": "",
+      "result": "account.SimBindChallenge"
+    },
+    {
+      "constructorId": -169499005,
+      "declaration": "account.confirmSimBindOutbound#f5e5a683 token:string = Updates;",
+      "name": "account.confirmSimBindOutbound",
+      "parameters": "token:string",
+      "result": "Updates"
+    },
+    {
+      "constructorId": 1317694125,
+      "declaration": "account.getSimBindState#4e8a6aad = Updates;",
+      "name": "account.getSimBindState",
+      "parameters": "",
+      "result": "Updates"
+    },
+    {
+      "constructorId": 65628344,
+      "declaration": "account.reportSimState#3e968b8 flags:# sim_present:flags.0?true sim_changed:flags.1?true sim:flags.2?InputSimInfo = Updates;",
+      "name": "account.reportSimState",
+      "parameters": "flags:# sim_present:flags.0?true sim_changed:flags.1?true sim:flags.2?InputSimInfo",
+      "result": "Updates"
+    },
+    {
+      "constructorId": 19231714,
+      "declaration": "account.reportSimBindDiagnostics#12573e2 events:Vector<InputSimBindDiagnosticEvent> = Updates;",
+      "name": "account.reportSimBindDiagnostics",
+      "parameters": "events:Vector<InputSimBindDiagnosticEvent>",
+      "result": "Updates"
     },
     {
       "constructorId": 227648840,
@@ -15642,6 +15943,27 @@
       "result": "Vector<TranscriptionModel>"
     },
     {
+      "constructorId": -459090480,
+      "declaration": "messages.reportFeedEvents#e4a2d5d0 events:Vector<InputFeedEvent> = Bool;",
+      "name": "messages.reportFeedEvents",
+      "parameters": "events:Vector<InputFeedEvent>",
+      "result": "Bool"
+    },
+    {
+      "constructorId": -876570693,
+      "declaration": "messages.reportNotSpam#cbc097bb peer:InputPeer = Bool;",
+      "name": "messages.reportNotSpam",
+      "parameters": "peer:InputPeer",
+      "result": "Bool"
+    },
+    {
+      "constructorId": 546169867,
+      "declaration": "messages.getVoipModels#208de40b version:int = Vector<VoipModel>;",
+      "name": "messages.getVoipModels",
+      "parameters": "version:int",
+      "result": "Vector<VoipModel>"
+    },
+    {
       "constructorId": -304838614,
       "declaration": "updates.getState#edd4882a = updates.State;",
       "name": "updates.getState",
@@ -16027,10 +16349,10 @@
       "result": "Bool"
     },
     {
-      "constructorId": 2137660962,
-      "declaration": "channels.joinChannel#7f6a1e22 channel:InputChannel = messages.ChatInviteJoinResult;",
+      "constructorId": 1097643276,
+      "declaration": "channels.joinChannel#416cb50c flags:# for_news:flags.0?true channel:InputChannel = messages.ChatInviteJoinResult;",
       "name": "channels.joinChannel",
-      "parameters": "channel:InputChannel",
+      "parameters": "flags:# for_news:flags.0?true channel:InputChannel",
       "result": "messages.ChatInviteJoinResult"
     },
     {
@@ -16335,6 +16657,13 @@
       "result": "Bool"
     },
     {
+      "constructorId": -687539835,
+      "declaration": "channels.editChannelNews#d704f985 channel:InputChannel news:Bool = Updates;",
+      "name": "channels.editChannelNews",
+      "parameters": "channel:InputChannel news:Bool",
+      "result": "Updates"
+    },
+    {
       "constructorId": -1440257555,
       "declaration": "bots.sendCustomRequest#aa2769ed custom_method:string params:DataJSON = DataJSON;",
       "name": "bots.sendCustomRequest",
@@ -16613,6 +16942,41 @@
       "name": "bots.removeUsername",
       "parameters": "bot:InputUser username:string",
       "result": "Bool"
+    },
+    {
+      "constructorId": 2093007050,
+      "declaration": "bots.setBotSettings#7cc0c0ca flags:# bot:flags.0?InputUser inline_mode:flags.1?Bool inline_placeholder:flags.2?string inline_geo:flags.3?Bool inline_feedback:flags.4?int nochats:flags.5?Bool chat_history:flags.6?Bool business:flags.7?Bool can_manage_bots:flags.8?Bool guestchat:flags.9?Bool guard:flags.10?Bool forum_view:flags.11?Bool forum_can_manage_topics:flags.12?Bool forum_sidebar:flags.13?Bool bot_to_bot_communication_mode:flags.14?Bool callback_mode:flags.15?string = User;",
+      "name": "bots.setBotSettings",
+      "parameters": "flags:# bot:flags.0?InputUser inline_mode:flags.1?Bool inline_placeholder:flags.2?string inline_geo:flags.3?Bool inline_feedback:flags.4?int nochats:flags.5?Bool chat_history:flags.6?Bool business:flags.7?Bool can_manage_bots:flags.8?Bool guestchat:flags.9?Bool guard:flags.10?Bool forum_view:flags.11?Bool forum_can_manage_topics:flags.12?Bool forum_sidebar:flags.13?Bool bot_to_bot_communication_mode:flags.14?Bool callback_mode:flags.15?string",
+      "result": "User"
+    },
+    {
+      "constructorId": -2055962508,
+      "declaration": "bots.getProfileWidgetQueryAnswer#85748074 bot:InputUser query_type:WidgetQueryType data:bytes = messages.BotWidgetQueryAnswer;",
+      "name": "bots.getProfileWidgetQueryAnswer",
+      "parameters": "bot:InputUser query_type:WidgetQueryType data:bytes",
+      "result": "messages.BotWidgetQueryAnswer"
+    },
+    {
+      "constructorId": 905942386,
+      "declaration": "bots.editProfileWidgetData#35ff9572 flags:# cache_time:flags.0?int public_data:string = Bool;",
+      "name": "bots.editProfileWidgetData",
+      "parameters": "flags:# cache_time:flags.0?int public_data:string",
+      "result": "Bool"
+    },
+    {
+      "constructorId": -54385831,
+      "declaration": "bots.editProfileWidgetChatData#fcc22359 user_id:InputUser chat_data:string = Bool;",
+      "name": "bots.editProfileWidgetChatData",
+      "parameters": "user_id:InputUser chat_data:string",
+      "result": "Bool"
+    },
+    {
+      "constructorId": 1923143539,
+      "declaration": "bots.getProfileWidgetPublicData#72a0d773 bot:InputUser hash:long = messages.WidgetPublicData;",
+      "name": "bots.getProfileWidgetPublicData",
+      "parameters": "bot:InputUser hash:long",
+      "result": "messages.WidgetPublicData"
     },
     {
       "constructorId": 924093883,
@@ -17201,6 +17565,13 @@
       "name": "payments.cancelStarGiftOnchainOffer",
       "parameters": "offer_msg_id:int",
       "result": "payments.StarGiftOnchainOfferTx"
+    },
+    {
+      "constructorId": 1831727789,
+      "declaration": "payments.getResaleStarGiftsMerged#6d2df2ad flags:# sort_by_price:flags.1?true sort_by_num:flags.2?true sort_desc:flags.4?true stars_only:flags.5?true ton_only:flags.6?true attributes_hash:flags.0?long gift_ids:Vector<long> attributes:flags.3?Vector<StarGiftAttributeId> query:flags.7?string offset:string limit:int = payments.ResaleStarGifts;",
+      "name": "payments.getResaleStarGiftsMerged",
+      "parameters": "flags:# sort_by_price:flags.1?true sort_by_num:flags.2?true sort_desc:flags.4?true stars_only:flags.5?true ton_only:flags.6?true attributes_hash:flags.0?long gift_ids:Vector<long> attributes:flags.3?Vector<StarGiftAttributeId> query:flags.7?string offset:string limit:int",
+      "result": "payments.ResaleStarGifts"
     },
     {
       "constructorId": -1876841625,
@@ -18447,8 +18818,134 @@
       "name": "wallet.setCardStickers",
       "parameters": "flags:# stickers:Vector<InputWalletCardSticker> bg_nft_address:flags.0?string",
       "result": "wallet.Card"
+    },
+    {
+      "constructorId": -1487040261,
+      "declaration": "wallet.getStakingInfo#a75d90fb = wallet.StakingInfo;",
+      "name": "wallet.getStakingInfo",
+      "parameters": "",
+      "result": "wallet.StakingInfo"
+    },
+    {
+      "constructorId": 840788815,
+      "declaration": "wallet.stake#321d6b4f flags:# stake_all:flags.0?true amount:long = wallet.StakingPrepared;",
+      "name": "wallet.stake",
+      "parameters": "flags:# stake_all:flags.0?true amount:long",
+      "result": "wallet.StakingPrepared"
+    },
+    {
+      "constructorId": -194034900,
+      "declaration": "wallet.unstake#f46f432c flags:# withdraw_all:flags.0?true amount:long = wallet.StakingPrepared;",
+      "name": "wallet.unstake",
+      "parameters": "flags:# withdraw_all:flags.0?true amount:long",
+      "result": "wallet.StakingPrepared"
+    },
+    {
+      "constructorId": -1679650959,
+      "declaration": "feed.getFeed#9be28f71 flags:# offset_to_max_read:flags.3?true filter_id:int settings:flags.4?FeedSourcesSettings offset_position:flags.0?FeedPosition add_offset:int limit:int max_position:flags.1?FeedPosition min_position:flags.2?FeedPosition hash:long = feed.FeedMessages;",
+      "name": "feed.getFeed",
+      "parameters": "flags:# offset_to_max_read:flags.3?true filter_id:int settings:flags.4?FeedSourcesSettings offset_position:flags.0?FeedPosition add_offset:int limit:int max_position:flags.1?FeedPosition min_position:flags.2?FeedPosition hash:long",
+      "result": "feed.FeedMessages"
+    },
+    {
+      "constructorId": -1271479809,
+      "declaration": "feed.readFeed#b436c1ff filter_id:int max_position:FeedPosition = Updates;",
+      "name": "feed.readFeed",
+      "parameters": "filter_id:int max_position:FeedPosition",
+      "result": "Updates"
+    },
+    {
+      "constructorId": 867755499,
+      "declaration": "feed.getForYou#33b8e5eb flags:# refresh:flags.1?true query:flags.0?string limit:int = feed.ForYouFeed;",
+      "name": "feed.getForYou",
+      "parameters": "flags:# refresh:flags.1?true query:flags.0?string limit:int",
+      "result": "feed.ForYouFeed"
+    },
+    {
+      "constructorId": -1166402118,
+      "declaration": "feed.getInterestCategories#ba7a1dba hash:long = feed.InterestCategories;",
+      "name": "feed.getInterestCategories",
+      "parameters": "hash:long",
+      "result": "feed.InterestCategories"
+    },
+    {
+      "constructorId": -1624680228,
+      "declaration": "feed.setInterestCategories#9f2958dc category_ids:Vector<int> = Bool;",
+      "name": "feed.setInterestCategories",
+      "parameters": "category_ids:Vector<int>",
+      "result": "Bool"
+    },
+    {
+      "constructorId": 457925246,
+      "declaration": "feed.likePost#1b4b627e peer:InputPeer msg_id:int = Bool;",
+      "name": "feed.likePost",
+      "parameters": "peer:InputPeer msg_id:int",
+      "result": "Bool"
+    },
+    {
+      "constructorId": 1299191644,
+      "declaration": "feed.dislikePost#4d70175c peer:InputPeer msg_id:int = Bool;",
+      "name": "feed.dislikePost",
+      "parameters": "peer:InputPeer msg_id:int",
+      "result": "Bool"
+    },
+    {
+      "constructorId": -2018568492,
+      "declaration": "feed.getSponsoredMessages#87af16d4 flags:# for_you:flags.0?true = messages.SponsoredMessages;",
+      "name": "feed.getSponsoredMessages",
+      "parameters": "flags:# for_you:flags.0?true",
+      "result": "messages.SponsoredMessages"
+    },
+    {
+      "constructorId": -935281209,
+      "declaration": "feed.getSettings#c840bdc7 = FeedSettings;",
+      "name": "feed.getSettings",
+      "parameters": "",
+      "result": "FeedSettings"
+    },
+    {
+      "constructorId": -64824360,
+      "declaration": "feed.setSelectedTab#fc22dbd8 open_added:Bool = FeedSettings;",
+      "name": "feed.setSelectedTab",
+      "parameters": "open_added:Bool",
+      "result": "FeedSettings"
+    },
+    {
+      "constructorId": -795084361,
+      "declaration": "feed.setExpandedView#d09bf9b7 expanded_view:Bool = FeedSettings;",
+      "name": "feed.setExpandedView",
+      "parameters": "expanded_view:Bool",
+      "result": "FeedSettings"
+    },
+    {
+      "constructorId": -567868313,
+      "declaration": "feed.setForYouSettings#de270467 flags:# translate_to_lang:flags.0?string do_not_translate_langs:flags.1?Vector<string> = FeedSettings;",
+      "name": "feed.setForYouSettings",
+      "parameters": "flags:# translate_to_lang:flags.0?string do_not_translate_langs:flags.1?Vector<string>",
+      "result": "FeedSettings"
+    },
+    {
+      "constructorId": -422086306,
+      "declaration": "feed.translatePosts#e6d7795e posts:Vector<InputFeedPost> to_lang:string = messages.TranslatedText;",
+      "name": "feed.translatePosts",
+      "parameters": "posts:Vector<InputFeedPost> to_lang:string",
+      "result": "messages.TranslatedText"
+    },
+    {
+      "constructorId": -310642645,
+      "declaration": "feed.getHiddenChannels#ed7bf82b flags:# query:flags.0?string offset:string limit:int = feed.HiddenChannels;",
+      "name": "feed.getHiddenChannels",
+      "parameters": "flags:# query:flags.0?string offset:string limit:int",
+      "result": "feed.HiddenChannels"
+    },
+    {
+      "constructorId": 513165041,
+      "declaration": "feed.setChannelHidden#1e9646f1 channel:InputChannel hidden:Bool = Bool;",
+      "name": "feed.setChannelHidden",
+      "parameters": "channel:InputChannel hidden:Bool",
+      "result": "Bool"
     }
   ],
-  "layer": 234,
-  "schemaSha256": "0dc1c3ee1976ecf352d8af005eca949d89afa10aff4b067a8f8304e2f37f7ffb"
+  "layer": 237,
+  "schemaSha256": "8e3dfe7dd5fe9e334329a38c7706011128c41a8cd094df79366ddd2c7672372c"
 }
