@@ -636,24 +636,10 @@ fn resolve_peer_by_id(native: &NativeClient, payload: &str) -> Result<String, St
 
 /// Turns a Bot API dialog id into the layer's [`PeerId`].
 ///
-/// The encoding is the one `PeerId::bot_api_dialog_id` writes: a positive user id, a negative
-/// small-group id, and `-100…` for a channel or megagroup. Anything outside those ranges is not a
-/// peer id at all.
+/// A positive id is a user, a small negative one a basic group, and `-100…` and below a channel, a
+/// megagroup or a monoforum. grammers owns the exact ranges; anything outside them is not a peer id.
 fn peer_id_from_bot_api_id(id: i64) -> Result<PeerId, String> {
-    if (1..=0xff_ffff_ffff).contains(&id) {
-        return Ok(PeerId::user(id).ok_or_else(|| format!("not a bot API peer id: {id}"))?);
-    }
-    if (-999_999_999_999..=-1).contains(&id) {
-        return Ok(PeerId::chat(-id).ok_or_else(|| format!("not a bot API peer id: {id}"))?);
-    }
-    // `PeerId::channel` takes the bare id, which is the encoded id minus the `-100` marker.
-    if (-1_997_852_516_352..=-1_000_000_000_001).contains(&id)
-        || (-2_002_147_483_649..=-4_000_000_000_000).contains(&id)
-    {
-        return Ok(PeerId::channel(-id - 1_000_000_000_000)
-            .ok_or_else(|| format!("not a bot API peer id: {id}"))?);
-    }
-    Err(format!("not a bot API peer id: {id}"))
+    PeerId::from_bot_api_dialog_id(id).ok_or_else(|| format!("not a bot API peer id: {id}"))
 }
 
 /// Picks the participant filter a listing asked for, attaching its query where the layer takes one.
@@ -855,6 +841,20 @@ mod tests {
         );
         let error = participant_filter("everyone", None).expect_err("no such filter");
         assert_eq!(error, "unsupported participant filter: everyone");
+    }
+
+    #[test]
+    fn a_monoforum_id_decodes_over_its_whole_range() {
+        for id in [-2_002_147_483_649, -3_000_000_000_000, -4_000_000_000_000] {
+            let peer = peer_id_from_bot_api_id(id).expect("a monoforum");
+            assert_eq!(peer.kind(), PeerKind::Channel);
+            assert_eq!(peer.bot_api_dialog_id(), Some(id));
+            assert_eq!(PeerId::channel(-id - 1_000_000_000_000), Some(peer));
+        }
+        // The ids between channels and monoforums, and the ones past monoforums, name nothing.
+        for id in [-1_997_852_516_353, -2_002_147_483_648, -4_000_000_000_001] {
+            assert!(peer_id_from_bot_api_id(id).is_err(), "{id} is not a peer id");
+        }
     }
 
     #[test]

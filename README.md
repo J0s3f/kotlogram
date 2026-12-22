@@ -11,7 +11,7 @@ A Kotlin/JVM facade for the Telegram API, built on grammers and designed around 
 Released to [JitPack](https://jitpack.io/#J0s3f/kotlogram) as `com.github.J0s3f:kotlogram`, and to Maven
 Central as `io.github.j0s3f:kotlogramme` - see [Install](#install) for why JitPack is the one to prefer.
 Covered across every domain the plan scoped: 150 native operations, each reachable from Kotlin through a
-396-test Rust suite and a 364-test JVM suite.
+397-test Rust suite and a 364-test JVM suite.
 
 - persistent SQLite sessions through grammers
 - bot and user authentication (2FA included), `signOut`, the full account identity and its data
@@ -83,7 +83,7 @@ Kotlogram.getDefaultClient(
 ## Install
 
 The JAR bundles all six native libraries and loads the one matching the host at startup, so no separate
-native setup is required. The current release is **0.9.19**.
+native setup is required. The current release is **0.9.20**.
 
 ### JitPack (recommended)
 
@@ -108,7 +108,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.J0s3f:kotlogram:0.9.19")
+    implementation("com.github.J0s3f:kotlogram:0.9.20")
 }
 ```
 
@@ -118,7 +118,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.J0s3f:kotlogram:0.9.19'
+    implementation 'com.github.J0s3f:kotlogram:0.9.20'
 }
 ```
 
@@ -133,7 +133,7 @@ dependencies {
 <dependency>
     <groupId>com.github.J0s3f</groupId>
     <artifactId>kotlogram</artifactId>
-    <version>0.9.19</version>
+    <version>0.9.20</version>
 </dependency>
 ```
 
@@ -149,14 +149,14 @@ systemProp.org.gradle.internal.http.socketTimeout=180000
 ### Verifying the artifact
 
 The release jar is signed by this project's CI, and the detached signature is published beside it on the
-[v0.9.19 release](https://github.com/J0s3f/kotlogram/releases/tag/v0.9.19):
+[v0.9.20 release](https://github.com/J0s3f/kotlogram/releases/tag/v0.9.20):
 
 ```bash
-curl -LO https://github.com/J0s3f/kotlogram/releases/download/v0.9.19/kotlogramme-0.9.19.jar
-curl -LO https://github.com/J0s3f/kotlogram/releases/download/v0.9.19/kotlogramme-0.9.19.jar.asc
-curl -LO https://github.com/J0s3f/kotlogram/releases/download/v0.9.19/kotlogramme-0.9.19.jar.asc.pub
-gpg --import kotlogramme-0.9.19.jar.asc.pub
-gpg --verify kotlogramme-0.9.19.jar.asc kotlogramme-0.9.19.jar
+curl -LO https://github.com/J0s3f/kotlogram/releases/download/v0.9.20/kotlogramme-0.9.20.jar
+curl -LO https://github.com/J0s3f/kotlogram/releases/download/v0.9.20/kotlogramme-0.9.20.jar.asc
+curl -LO https://github.com/J0s3f/kotlogram/releases/download/v0.9.20/kotlogramme-0.9.20.jar.asc.pub
+gpg --import kotlogramme-0.9.20.jar.asc.pub
+gpg --verify kotlogramme-0.9.20.jar.asc kotlogramme-0.9.20.jar
 ```
 
 The signature is made by the key:
@@ -184,13 +184,13 @@ missing from it even though it is released, in which case JitPack is the one to 
 
 ```kotlin
 dependencies {
-    implementation("io.github.j0s3f:kotlogramme:0.9.19")
+    implementation("io.github.j0s3f:kotlogramme:0.9.20")
 }
 ```
 
 ```groovy
 dependencies {
-    implementation 'io.github.j0s3f:kotlogramme:0.9.19'
+    implementation 'io.github.j0s3f:kotlogramme:0.9.20'
 }
 ```
 
@@ -198,7 +198,7 @@ dependencies {
 <dependency>
     <groupId>io.github.j0s3f</groupId>
     <artifactId>kotlogramme</artifactId>
-    <version>0.9.19</version>
+    <version>0.9.20</version>
 </dependency>
 ```
 
@@ -217,7 +217,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.J0s3f.kotlogram:kotlogram-android:v0.9.19")
+    implementation("com.github.J0s3f.kotlogram:kotlogram-android:v0.9.20")
 }
 ```
 

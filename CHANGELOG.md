@@ -10,6 +10,13 @@ recommended channel and Central is the fallback. See [`docs/publishing.md`](docs
 
 ## Unreleased
 
+## 0.9.20 - 2026-12-22
+
+### Fixed
+
+- `channelsResolvePeer` refused every monoforum (channel direct messages) id, from -4000000000000 to
+  -2002147483649, because the range was written backwards.
+
 ## 0.9.19 - 2026-12-22
 
 ### Added
